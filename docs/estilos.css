@@ -20,7 +20,8 @@ button,input,textarea{font:inherit;color:inherit}
 .sin-aire{padding:0}
 .negra{background:var(--negro);color:var(--blanco)}
 .beige{background:var(--beige)}
-.intro{font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:32em;margin-top:22px}
+strong{font-weight:700}
+.intro{font-size:clamp(20px,1.65vw,31px);line-height:1.45;max-width:32em;margin-top:22px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:4px;background:var(--negro);color:var(--blanco);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
 .negra .boton{background:var(--blanco);color:var(--negro)}
 .boton:hover{background:#333}.negra .boton:hover{background:var(--beige)}
@@ -60,7 +61,7 @@ main:focus{outline:none}
 .filas.despues{order:2}
 .que-es{order:3;background:var(--blanco);font-size:clamp(23px,2.3vw,38px);line-height:1.15;letter-spacing:-.025em;padding:clamp(22px,3.4svh,36px) var(--borde) 0}
 .portada .texto{order:4;background:var(--blanco);display:flex;justify-content:space-between;align-items:end;gap:18px 5vw;padding:8px var(--borde) clamp(26px,4.4svh,46px)}
-.portada p{font-size:clamp(18px,1.4vw,23px);line-height:1.42;max-width:27em}
+.portada p{font-size:clamp(19px,1.5vw,29px);line-height:1.42;max-width:27em}
 
 /* Tres pasos: pasan de lado mientras se baja */
 #que-hago{padding-bottom:0}
@@ -68,8 +69,10 @@ main:focus{outline:none}
 .paso{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(28px,3.4vw,56px) var(--borde);background:var(--beige);overflow:hidden}
 .paso:nth-child(2){background:var(--negro);color:var(--blanco)}.paso:nth-child(3){background:var(--blanco)}
 .paso h3{order:1;font-size:clamp(68px,21vw,380px);letter-spacing:-.065em;line-height:.86;white-space:nowrap;margin-left:-.05em}
-.paso b{display:block;font-size:clamp(25px,2.1vw,34px);line-height:1.22;letter-spacing:-.02em;margin-bottom:10px;max-width:22em}
-.paso p{font-size:clamp(19px,1.4vw,23px);max-width:31em}
+.paso>div{display:grid;gap:18px clamp(30px,5vw,110px)}
+.paso b{font-weight:800;font-size:clamp(30px,min(4.1vw,8.4svh),78px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.paso p{font-size:clamp(20px,min(2.1vw,4.2svh),39px);line-height:1.38;max-width:30em}
+@media(min-width:861px){.paso>div{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
 
 /* Traductor: palabras a un lado y traducción al otro. Todas las traducciones ocupan el mismo hueco, así no salta al cambiar */
 #jerga{padding-block:clamp(52px,5vw,92px)}
@@ -97,28 +100,42 @@ main:focus{outline:none}
 .cifra+p{font-size:clamp(21px,1.8vw,27px);font-weight:600;margin-top:26px}
 .incluye li{padding:13px 0;border-bottom:1px solid #0003}
 .incluye li:first-child{padding-top:0}
-.incluye b{display:block;font-size:20px;line-height:1.35}
+.incluye b{display:block;font-size:clamp(20px,1.4vw,27px);line-height:1.35}
 .otros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(50px,6vw,100px)}
 .otros li{background:var(--beige);padding:clamp(28px,3vw,54px) clamp(20px,2.4vw,44px) clamp(34px,4vw,70px)}
 .otros li:first-child{background:var(--negro);color:var(--blanco);padding-left:var(--borde)}.otros li:last-child{padding-right:var(--borde);border-left:2px solid var(--negro)}
-.otros strong{display:block;font-weight:800;font-size:clamp(60px,6.9vw,112px);line-height:.95;letter-spacing:-.045em;margin:18px 0 24px -.04em;white-space:nowrap}
+.otros>li>strong{display:block;font-weight:800;font-size:clamp(60px,6.9vw,112px);line-height:.95;letter-spacing:-.045em;margin:18px 0 24px -.04em;white-space:nowrap}
 .tras{margin-top:30px}
 .nota{margin-top:26px;color:var(--gris);max-width:44em}
 
-/* Informe */
 .doble{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,110px);align-items:start}
-.hoja{background:var(--blanco);color:var(--negro);padding:clamp(22px,3.4vw,54px)}
-.ejemplo{display:inline-block;background:var(--beige);font-weight:600;font-size:16px;padding:6px 12px;border-radius:4px;margin-bottom:22px}
-.hoja h3{font-size:clamp(28px,2.9vw,44px);line-height:1.1;letter-spacing:-.03em}
-.medida{margin-top:28px}
-.medida h4{font-size:18px;font-weight:600;margin:0 0 8px}
-.barra{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;gap:10px;font-size:16px;line-height:1.3;margin-top:5px}
-.barra div{display:flex;align-items:center;gap:10px}
-.barra i{display:block;height:22px;background:#c9bba5}
-.barra.este i{background:var(--negro)}.barra.este{font-weight:600}
-.hoja dl{margin-top:34px;border-top:2px solid var(--negro)}
-.hoja dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:15px 0;border-bottom:1px solid #0003}
-.hoja dt{font-weight:600}
+
+/* Informe: tres números grandes; al tocar uno se abre debajo su porqué */
+#informe{padding-block:clamp(60px,6vw,110px)}
+.hoja{background:var(--blanco);color:var(--negro);border-radius:4px;overflow:hidden;margin-top:clamp(28px,3vw,56px)}
+.hoja header{display:flex;justify-content:space-between;align-items:start;gap:16px 40px;padding:clamp(22px,2.5vw,50px)}
+.hoja h3{font-size:clamp(25px,2.3vw,44px);line-height:1.12;letter-spacing:-.03em;max-width:19em}
+.ejemplo{flex:none;background:var(--beige);font-weight:600;font-size:clamp(16px,1.05vw,20px);line-height:1.3;padding:6px 12px;border-radius:4px}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.numero{grid-row:1;display:flex;flex-direction:column;text-align:left;border:0;background:none;cursor:pointer;padding:clamp(18px,1.9vw,38px) clamp(22px,2.5vw,50px) clamp(24px,2.3vw,44px)}
+.numero:hover{background:#f6f1e9}.numero[aria-expanded=true]{background:var(--beige)}
+.numero:focus-visible{outline-offset:-5px;outline-color:#8a7a5f}
+.uno .que{display:flex;justify-content:space-between}.uno .que::after{content:"+";font-weight:400;font-size:1.5em;line-height:.8}.uno [aria-expanded=true] .que::after{content:""}
+.que{font-weight:600;font-size:clamp(18px,1.35vw,27px);line-height:1.25}
+.cuanto{display:flex;flex-wrap:wrap;align-items:end;gap:.8em 1.1em;font-size:clamp(17px,1.15vw,23px);line-height:1.25;margin:clamp(12px,1.2vw,24px) 0 clamp(16px,1.5vw,28px)}
+.cuanto b{flex:none;font-weight:800;font-size:clamp(84px,8.6vw,168px);line-height:.8;letter-spacing:-.035em;margin-left:-.03em}
+.cuanto>span{max-width:9em;margin-bottom:-.15em}
+.barra{position:relative;display:block;height:clamp(12px,.9vw,18px);background:#0000001a;margin-top:auto}
+.barra i{position:absolute;inset:0;width:calc(var(--hoy)*100%);background:var(--negro);transform-origin:0 50%}
+.barra::after{content:"";position:absolute;left:calc(var(--ayer)*100%);top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--negro);box-shadow:0 0 0 2px var(--blanco)}
+.porque{grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px) clamp(30px,5vw,100px);background:var(--beige);padding:clamp(22px,2.5vw,50px)}
+.numeros:not(.uno) .porque{grid-template-columns:minmax(0,1fr)}
+.porque p{font-size:clamp(20px,1.6vw,31px);line-height:1.32;letter-spacing:-.012em;max-width:24em}
+.porque b{display:block;font-size:clamp(17px,1.15vw,23px);letter-spacing:0;font-weight:600;color:var(--gris);margin-bottom:.35em}
+.porque p+p{font-weight:700}
+.uno .porque{grid-column:1/-1;grid-row:2;visibility:hidden}.uno .porque.sale{visibility:visible}
+.efectos .barra i{transform:scaleX(var(--de))}.efectos .visto .barra i{transform:none;transition:transform 1.1s cubic-bezier(.6,0,.2,1) .25s}
+.efectos .porque.sale p{animation:decir .5s cubic-bezier(.6,0,.2,1) both}.efectos .porque.sale p+p{animation-delay:.12s}
 
 /* IA */
 .reparto{width:100%;border-collapse:collapse;margin-top:clamp(40px,5vw,80px);table-layout:fixed}
@@ -134,7 +151,7 @@ main:focus{outline:none}
 .quien{padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .foto{display:grid;place-items:center;background:var(--negro);color:var(--blanco);text-align:center;padding:24px}
 .yo{padding:clamp(60px,8vw,140px) var(--borde) clamp(60px,8vw,140px) clamp(24px,5.5vw,100px)}
-.yo p{font-size:clamp(19px,1.5vw,22px);line-height:1.5;max-width:33em;margin-top:22px}
+.yo p{font-size:clamp(20px,1.5vw,28px);line-height:1.5;max-width:33em;margin-top:22px}
 .yo h3{margin-top:44px;padding-top:28px;border-top:2px solid var(--negro)}
 .yo h3+p{margin-top:12px}
 
@@ -190,7 +207,10 @@ output{display:block;font-weight:600;min-height:1.5em}
   .titulo,.traductor,.doble,.pack,.quien{grid-template-columns:minmax(0,1fr)}
   .tira{overflow-x:auto;margin-inline:-22px;padding:4px 22px;margin-block:-4px;scrollbar-width:none}.palabras{width:39em}  /* dos filas que se deslizan */
   .otros{grid-template-columns:minmax(0,1fr)}.otros li{padding-inline:var(--borde)}.otros li:last-child{border-left:0;border-top:2px solid var(--negro)}
-  .cifra{font-size:35vw}
+  .cifra{font-size:35vw}.paso b{font-size:clamp(30px,8.6vw,46px)}.paso p{font-size:clamp(20px,5.7vw,28px)}
+  .hoja header{flex-direction:column-reverse}.numeros,.porque{grid-template-columns:minmax(0,1fr)}
+  .numero,.porque,.uno .porque{grid-row:auto}.numero{padding-block:22px 26px}.numero+.porque+.numero{border-top:1px solid #0003}
+  .uno .porque{display:none;padding-top:4px}.uno .porque.sale{display:grid}
   .foto{aspect-ratio:4/3}.yo{padding-inline:var(--borde)}
   .legales p{margin-left:0}
 }
@@ -199,7 +219,6 @@ output{display:block;font-weight:600;min-height:1.5em}
   .cabecera .ancho{gap:12px}.cabecera .logo svg{height:30px}.cabecera .boton{padding:0 12px;font-size:15px}.abrir{font-size:16px}
   .portada .texto{align-items:stretch}
   .portada .boton,form .boton{width:100%}
-  .hoja dl div{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:350px){.cabecera .boton{display:none}}
 
@@ -210,11 +229,9 @@ output{display:block;font-weight:600;min-height:1.5em}
   @supports(animation-timeline:view()){
     .eco{view-timeline:--eco}.eco .fila{animation:correr linear both;animation-timeline:--eco}
     .eco .fila::before,.eco .fila::after{animation:llenar linear both;animation-timeline:--eco;animation-range:cover calc(25% + var(--d)*12%) cover calc(60% + var(--d)*12%)}.eco .fila::before{animation-name:vaciar}
-    .barra i{transform-origin:0 50%;animation:crecer linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     @keyframes correr{to{transform:translateX(calc(var(--x) + var(--va)))}}
     @keyframes llenar{to{clip-path:inset(0)}}
     @keyframes vaciar{from{clip-path:inset(0 -1% 0 0)}to{clip-path:inset(0 -1% 0 100%)}}
-    @keyframes crecer{from{transform:scaleX(.05)}}
     @media(min-height:600px){
       .portada{height:200svh;view-timeline:--boca}.portada .fija{position:sticky;top:0}
       .portada .fila{animation:correr linear both;animation-timeline:--boca;animation-range:contain}
@@ -224,7 +241,7 @@ output{display:block;font-weight:600;min-height:1.5em}
       .ventana{position:sticky;top:0;height:100svh;overflow:hidden}
       .pasos{display:flex;height:100%;width:max-content;animation:pasar linear both;animation-timeline:--carril;animation-range:contain 4% contain 96%}
       .paso{width:var(--ancho);padding-block:clamp(90px,13svh,130px) clamp(40px,7svh,80px)}
-      .paso h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/2.85),58svh)}.paso:nth-child(3) h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/4.2),58svh)}
+      .paso h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/2.85),44svh)}.paso:nth-child(3) h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/4.2),44svh)}
       @keyframes pasar{to{transform:translateX(calc(100vw - 3*var(--ancho)))}}
       @media(max-width:860px){.carril{--ancho:90vw}}
     }
@@ -238,7 +255,7 @@ output{display:block;font-weight:600;min-height:1.5em}
 .efectos .visto .clave svg{clip-path:inset(-20% -2%);transition:clip-path .7s cubic-bezier(.6,0,.2,1) .15s}
 .negra .clave svg{color:var(--beige)}
 .efectos h2:has(.clave)+.intro{margin-top:clamp(34px,3.4vw,58px)}
-@supports(animation-timeline:view()){.efectos :is(.cifra,.otros strong){animation:subir linear both;animation-timeline:view();animation-range:entry 0% entry 130%}}
+@supports(animation-timeline:view()){.efectos :is(.cifra,.otros>li>strong){animation:subir linear both;animation-timeline:view();animation-range:entry 0% entry 130%}}
 @keyframes subir{from{transform:translateY(55%)}}
 .efectos .portada .fila{translate:calc(var(--raton,0)*var(--va)*.12) 0;transition:translate .9s cubic-bezier(.2,.8,.2,1)}
 .efectos .boton{translate:var(--ix,0) var(--iy,0);transition:transform .25s cubic-bezier(.2,.9,.2,1),translate .3s cubic-bezier(.2,.9,.2,1)}

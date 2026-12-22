@@ -22,16 +22,23 @@ JERGA = [
   ('Buyer persona', 'Cómo es la persona que suele comprarte.', 'Ya la conoces: es quien entra por tu puerta.'),
   ('Omnicanalidad', 'Que te atiendan igual de bien en la tienda, por teléfono y por internet.', 'La idea, sí. Montar un gran proyecto para eso, no.'),
 ]
-# Informe de ejemplo: (medida, mes pasado, este mes). Datos inventados.
-MEDIDAS = [('Clientes que han vuelto tras el mensaje', 9, 14), ('Llamadas desde Google', 31, 38), ('Reseñas nuevas', 6, 4)]
+# Informe de ejemplo: (medida, mes pasado, este mes, qué ha pasado, ahora toca). Datos inventados.
+MEDIDAS = [
+  ('Clientes que han vuelto', 9, 14, 'Escribimos a 120 personas que llevaban más de tres meses sin venir. Han vuelto 14.', 'Escribir a quienes todavía no han contestado, con otro motivo para venir.'),
+  ('Llamadas desde Google', 31, 38, 'Pusimos al día el horario y los servicios de tu ficha.', 'Añadir los precios, que es lo que más preguntan por teléfono.'),
+  ('Reseñas nuevas', 6, 4, 'El código QR estaba en la puerta y casi nadie lo veía.', 'Ponerlo junto a la caja y pedir la reseña al cobrar.'),
+]
 
 def svg(ruta):
     s = (AQUI / ruta).read_text()
     s = re.sub(r'<metadata>.*?</metadata>', '', s, flags=re.S)  # datos de origen: siguen en el archivo del logo, aquí solo serían texto basura
     return re.sub(r'(-?\d+\.\d)\d+', r'\1', re.sub(r' xmlns:c2pa="[^"]*"', '', s)).strip()
 
-def barra(clase, texto, v, mayor):
-    return f'<div class="barra {clase}"><span>{texto}</span><div><i style="width:{v / mayor * 82:.0f}%"></i>{v}</div></div>'
+def medida(k, titulo, antes, ahora, paso, toca):  # la barra negra es este mes y la raya, el mes pasado
+    mayor, dif = max(antes, ahora) * 1.08, ahora - antes
+    return (f'<button type="button" class="numero" aria-controls="medida-{k}"><span class="que">{titulo}</span><span class="cuanto"><b>{ahora}</b> <span>{abs(dif)} {"más" if dif > 0 else "menos"}. El mes pasado fueron {antes}.</span></span>'
+            f'<span class="barra" aria-hidden="true" style="--hoy:{ahora / mayor:.3f};--ayer:{antes / mayor:.3f};--de:{antes / ahora:.3f}"><i></i></span></button>'
+            f'<div class="porque" id="medida-{k}"><p><b>Qué ha pasado</b>{paso}</p><p><b>Ahora toca</b>{toca}</p></div>')
 
 def fila(frase, k, orden):  # filas decorativas: el texto va en un atributo para no repetirlo en el contenido
     x, va = -34 - k * 17 % 40, -26 if k % 2 else 26
@@ -85,7 +92,7 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'arranque': ARRANQUE if M['efectos'] else '',
   'interruptor': '<aside aria-label="Prueba de efectos"><button id="interruptor" type="button" role="switch" aria-checked="true">Efectos</button></aside>\n' if M['interruptor'] and M['efectos'] else '',
   'logo': logo, 'simbolo': simbolo,
-  'pregunta_zona': f"<details><summary>¿En qué zona trabajas?</summary><p>En toda {e(M['zona'])}. Voy a tu negocio para ver cómo trabajas y contarte los resultados en persona.</p></details>" if M['zona'] else '',
+  'pregunta_zona': f"<details><summary>¿En qué zona trabajas?</summary><p><strong>En toda {e(M['zona'])}.</strong> Voy a tu negocio para ver cómo trabajas y contarte los resultados en persona.</p></details>" if M['zona'] else '',
   'menu': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t in M['apartados'] if t),
   'estado': '' if M['publicada'] else 'Web en pruebas.',
   'aviso_pruebas': '' if M['publicada'] else '<p class="ayuda">Web en pruebas: este formulario todavía no envía ni guarda nada.</p>\n    ',
@@ -96,7 +103,7 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'filas_eco': ''.join(fila('Pide tu auditoría gratis.', k + 2, k) for k in range(2)),
   'botones_jerga': ''.join(f'<button type="button">{p}</button>' for p, _, _ in JERGA),
   'definiciones': ''.join(f'<div><dt>{p}</dt><dd class="es">{c}</dd><dd class="falta-o-no"><b>¿Te hace falta?</b> {f}</dd></div>' for p, c, f in JERGA),
-  'medidas': ''.join(f'<div class="medida"><h4>{t}</h4>{barra("", "Mes pasado", a, max(a, b))}{barra("este", "Este mes", b, max(a, b))}</div>' for t, a, b in MEDIDAS),
+  'medidas': ''.join(medida(k, *m) for k, m in enumerate(MEDIDAS)),
   'c_telefono': f'<a href="tel:{e(M["telefono"].replace(" ", ""))}">{e(M["telefono"])}</a>' if M['telefono'] else falta('Falta el teléfono'),
   'c_correo': f'<a href="mailto:{e(M["correo"])}">{e(M["correo"])}</a>' if M['correo'] else falta('Falta el correo'),
   'c_zona': e(M['zona']) or falta('Falta dónde trabajas'),

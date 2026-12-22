@@ -15,6 +15,11 @@ abrir.onclick = () => menu(!cab.classList.contains('abierta'));
 cab.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menu(false); abrir.focus(); } });
 
+/* Al llegar con un enlace a un apartado, la letra puede cargar después y mover la página: se vuelve a colocar, salvo que ya se haya tocado algo */
+let tocado = !location.hash;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { tocado = true; }, { once: true, passive: true }));
+document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (!tocado) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); })));
+
 /* Marca en el menú el apartado que se está viendo */
 const vista = new IntersectionObserver(es => es.forEach(e => {
   const a = $('#menu a[href$="#' + e.target.id + '"]');
@@ -30,6 +35,15 @@ if (pal) {
   const decir = i => { bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ds.forEach((d, k) => d.classList.toggle('sale', k === i)); };
   bs.forEach((b, i) => { b.onclick = () => decir(i); });
   $('.origen').hidden = false; $('#definiciones').classList.add('una'); decir(0);
+}
+
+/* Informe: sin JavaScript se ven los tres porqués; con él, el del número que se toca */
+const nums = $('#numeros');
+if (nums) {
+  const bs = [...nums.querySelectorAll('button')], ps = [...nums.querySelectorAll('.porque')];
+  const abre = i => { bs.forEach((b, k) => b.setAttribute('aria-expanded', k === i)); ps.forEach((d, k) => d.classList.toggle('sale', k === i)); };
+  bs.forEach((b, i) => { b.onclick = () => abre(i); });
+  nums.classList.add('uno'); abre(0);
 }
 
 /* Formularios de prueba: avisan de los errores, pero no envían ni guardan nada */
@@ -61,12 +75,12 @@ const entrar = () => {
 };
 if (raiz.classList.contains('entrar')) entrar();
 
-/* Al verse por primera vez: se dibuja el trazo */
+/* Al verse por primera vez: se dibuja el trazo y las barras pasan del mes anterior a este */
 const primera = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   primera.unobserve(e.target); e.target.classList.add('visto');
 }), { threshold: .6 });
-const estrenar = () => $$('h2:has(.clave)').forEach(e => { e.classList.remove('visto'); primera.unobserve(e); primera.observe(e); });
+const estrenar = () => $$('h2:has(.clave),.numero').forEach(e => { e.classList.remove('visto'); primera.unobserve(e); primera.observe(e); });
 estrenar();
 
 /* Ratón: el cursor dice qué va a pasar, los botones se acercan y las filas se mueven */
@@ -76,6 +90,7 @@ $$('main .boton').forEach(b => ver.observe(b));
 const mensaje = el => {
   if (el.closest('a[href$="#contacto"]')) return 'Es gratis';
   const p = el.closest('#palabras button'); if (p) return p.getAttribute('aria-pressed') === 'true' ? '' : 'Traducir';
+  const n = el.closest('.numero'); if (n) return n.getAttribute('aria-expanded') === 'true' ? '' : 'Ver por qué';
   const s = el.closest('summary'); if (s) return s.parentElement.open ? 'Cerrar' : 'Abrir';
   if (el.closest('a[href*="consejos/"],.titulares a,.siguiente')) return 'Leer';
   if (el.closest('.logo')) return $('.portada') ? 'Arriba' : 'Inicio';

@@ -5,7 +5,7 @@ fecha: 2026-12-22
 ---
 Alguien busca tu tienda un día de puente. Google dice que abres, llega y se encuentra la persiana bajada. O al revés: estás dentro esperando y Google dice que has cerrado.
 
-Se arregla con el horario especial, que sirve para días sueltos y no toca tu horario de siempre.
+Se arregla con **el horario especial**, que sirve para días sueltos y no toca tu horario de siempre.
 
 ## Cómo se pone
 
@@ -18,13 +18,13 @@ Se arregla con el horario especial, que sirve para días sueltos y no toca tu ho
 
 ## Los días que se suelen olvidar
 
-- Las fiestas locales. En Zaragoza, San Valero y el Pilar.
-- Los puentes, aunque abras. Confirmar que abres también ayuda.
-- Las tardes sueltas en las que cierras antes.
-- Tus vacaciones.
+- **Las fiestas locales.** En Zaragoza, San Valero y el Pilar.
+- **Los puentes, aunque abras.** Confirmar que abres también ayuda.
+- **Las tardes sueltas** en las que cierras antes.
+- **Tus vacaciones.**
 
-Cuando termines, busca tu negocio desde el móvil y comprueba que sale bien. Mira también el teléfono: si está mal, da igual el horario.
+Cuando termines, **busca tu negocio desde el móvil** y comprueba que sale bien. Mira también el teléfono: si está mal, da igual el horario.
 
 ## Tu tarea de esta semana
 
-Pon los festivos de los próximos tres meses de una vez y apúntate en el calendario cuándo toca repetirlo.
+**Pon los festivos de los próximos tres meses** de una vez y apúntate en el calendario cuándo toca repetirlo.
