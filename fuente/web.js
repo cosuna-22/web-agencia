@@ -1,0 +1,132 @@
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* Cabecera y menú */
+const cab = $('.cabecera'), abrir = $('.abrir');
+let antes = scrollY;
+const mirar = () => {
+  cab.classList.toggle('fuera', scrollY > ($('.portada')?.offsetHeight ?? 160) - 80 && scrollY > antes && !cab.classList.contains('abierta'));
+  antes = scrollY;
+};
+addEventListener('scroll', mirar, { passive: true }); mirar();
+cab.addEventListener('focusin', () => cab.classList.remove('fuera'));
+const menu = si => { cab.classList.toggle('abierta', si); abrir.setAttribute('aria-expanded', si); abrir.textContent = si ? 'Cerrar' : 'Menú'; };
+abrir.onclick = () => menu(!cab.classList.contains('abierta'));
+cab.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menu(false); abrir.focus(); } });
+
+/* Marca en el menú el apartado que se está viendo */
+const vista = new IntersectionObserver(es => es.forEach(e => {
+  const a = $('#menu a[href$="#' + e.target.id + '"]');
+  if (!a) return;
+  if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -54% 0px' });
+$$('main section').forEach(s => vista.observe(s));
+
+/* Traductor: sin JavaScript se ven todas las palabras; con él, una cada vez */
+const pal = $('#palabras');
+if (pal) {
+  const bs = [...pal.children], ds = [...$('#definiciones').children];
+  const decir = i => { bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ds.forEach((d, k) => { d.hidden = k !== i; }); };
+  bs.forEach((b, i) => { b.onclick = () => decir(i); });
+  pal.hidden = false; $('#definiciones').classList.add('una'); decir(0);
+}
+
+/* Formularios de prueba: avisan de los errores, pero no envían ni guardan nada */
+const revisar = c => {
+  const mal = !c.checkValidity() || (c.type !== 'checkbox' && !c.value.trim()), p = $('#' + c.id + '-error');
+  p.textContent = mal ? c.dataset.error : ''; p.hidden = !mal;
+  if (mal) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+  return mal;
+};
+$$('form').forEach(f => {
+  const campos = [...f.querySelectorAll('[data-error]')], aviso = f.querySelector('output');
+  campos.forEach(c => c.addEventListener('input', () => { if (c.hasAttribute('aria-invalid')) revisar(c); }));
+  f.addEventListener('submit', e => {
+    e.preventDefault(); aviso.textContent = '';
+    const mal = campos.filter(revisar);
+    if (mal.length) { mal[0].focus(); return; }
+    aviso.textContent = 'Todo correcto, pero la web está en pruebas: el formulario todavía no envía ni guarda nada.';
+  });
+});
+
+/* ===== Efectos ===== */
+const raiz = document.documentElement, hay = () => raiz.classList.contains('efectos');
+const menos = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* Entrada: las franjas se apartan (CSS) y las filas llegan corriendo */
+const entrar = () => {
+  $$('.portada .fila').forEach((f, i) => f.animate({ translate: [(i % 2 ? -38 : 38) + 'vw 0', '0 0'] }, { duration: 1500, delay: 330, easing: 'cubic-bezier(.12,.8,.2,1)', fill: 'backwards' }));
+  setTimeout(() => raiz.classList.remove('entrar'), 1300);
+};
+if (raiz.classList.contains('entrar')) entrar();
+
+/* Al verse por primera vez: se dibuja el trazo */
+const primera = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  primera.unobserve(e.target); e.target.classList.add('visto');
+}), { threshold: .6 });
+const estrenar = () => $$('h2:has(.clave)').forEach(e => { e.classList.remove('visto'); primera.unobserve(e); primera.observe(e); });
+estrenar();
+
+/* Ratón: el cursor dice qué va a pasar, los botones se acercan y las filas se mueven */
+const cur = $('#cursor'), dice = $('#cursor span'), cerca = new Set();
+const ver = new IntersectionObserver(es => es.forEach(e => cerca[e.isIntersecting ? 'add' : 'delete'](e.target)));
+$$('main .boton').forEach(b => ver.observe(b));
+const mensaje = el => {
+  if (el.closest('a[href$="#contacto"]')) return 'Es gratis';
+  const p = el.closest('#palabras button'); if (p) return p.getAttribute('aria-pressed') === 'true' ? '' : 'Traducir';
+  const s = el.closest('summary'); if (s) return s.parentElement.open ? 'Cerrar' : 'Abrir';
+  if (el.closest('a[href*="consejos/"],.titulares a,.siguiente')) return 'Leer';
+  if (el.closest('.logo')) return $('.portada') ? 'Arriba' : 'Inicio';
+  const fijo = el.closest('.carril')?.getBoundingClientRect();  // solo mientras los pasos van de lado
+  return fijo && fijo.height > innerHeight * 2 && fijo.top < 5 && fijo.bottom > innerHeight + 5 ? 'Sigue bajando' : '';
+};
+const mirarBajo = el => {
+  if (!(el instanceof Element)) return;
+  const m = mensaje(el), accion = el.closest('a,button,summary,label');
+  if (m) dice.textContent = m;
+  cur.classList.toggle('dice', !!m);
+  cur.classList.toggle('sobre', !m && !!accion);
+  cur.classList.toggle('texto', !m && !accion && !!el.closest('p,dd,.incluye li,td'));
+  cur.classList.toggle('fuera', !!el.closest('input:not([type=checkbox]),textarea'));
+};
+let x = 0, y = 0, espera = 0;
+const mover = () => {
+  espera = 0;
+  cur.style.transform = `translate(${x}px,${y}px)`;
+  cur.classList.toggle('izquierda', x > innerWidth - 170);
+  if (scrollY < innerHeight) $('.portada .fija')?.style.setProperty('--raton', (x / innerWidth * 2 - 1).toFixed(2));
+  cerca.forEach(b => {
+    const c = b.getBoundingClientRect(), ix = parseFloat(b.style.getPropertyValue('--ix')) || 0, iy = parseFloat(b.style.getPropertyValue('--iy')) || 0;
+    const dx = x - (c.left + c.width / 2 - ix), dy = y - (c.top + c.height / 2 - iy);
+    const si = Math.abs(dx) < c.width / 2 + 50 && Math.abs(dy) < c.height / 2 + 50;
+    b.style.setProperty('--ix', si ? Math.max(-9, Math.min(9, dx * .09)).toFixed(1) + 'px' : '0px');
+    b.style.setProperty('--iy', si ? Math.max(-7, Math.min(7, dy * .16)).toFixed(1) + 'px' : '0px');
+  });
+};
+addEventListener('pointermove', e => {
+  const raton = e.pointerType === 'mouse';
+  raiz.classList.toggle('con-raton', raton);
+  if (!raton || !hay()) return;
+  if (cur.classList.contains('fuera')) mirarBajo(e.target);
+  x = e.clientX; y = e.clientY; if (!espera) espera = requestAnimationFrame(mover);
+}, { passive: true });
+addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && hay()) mirarBajo(e.target); }, { passive: true });
+addEventListener('scrollend', () => { if (hay() && raiz.classList.contains('con-raton')) mirarBajo(document.elementFromPoint(x, y)); });
+addEventListener('click', e => { if (hay() && raiz.classList.contains('con-raton')) requestAnimationFrame(() => mirarBajo(e.target)); });
+raiz.addEventListener('pointerleave', () => cur.classList.add('fuera'));
+
+/* Interruptor del prototipo */
+const inter = $('#interruptor');
+const poner = si => {
+  raiz.classList.toggle('efectos', si && !menos.matches);
+  if (inter) { inter.setAttribute('aria-checked', hay()); inter.disabled = menos.matches; inter.textContent = menos.matches ? 'Efectos apagados por tu dispositivo' : 'Efectos'; }
+  if (!hay()) $$('main .boton').forEach(b => { b.style.removeProperty('--ix'); b.style.removeProperty('--iy'); });
+};
+poner(hay()); menos.addEventListener('change', () => poner(false));
+if (inter) inter.onclick = () => {
+  poner(!hay()); estrenar();
+  if (hay() && scrollY < innerHeight) { raiz.classList.add('entrar'); entrar(); }
+};
+}

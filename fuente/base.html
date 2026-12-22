@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{p_titulo}}</title>
+<meta name="description" content="{{p_descripcion}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+{{robots}}
+<meta property="og:type" content="{{p_tipo}}">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{{nombre}}">
+<meta property="og:title" content="{{p_titulo}}">
+<meta property="og:description" content="{{p_descripcion}}">
+<link rel="icon" type="image/svg+xml" href="{{raiz}}icono.svg">
+{{canonica}}
+<link rel="preload" href="{{raiz}}letra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{raiz}}estilos.css">
+<script type="application/ld+json">{{p_datos}}</script>
+
+{{arranque}}</head>
+<body>
+{{p_entrada}}{{simbolo}}<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera"><div class="ancho">
+  <a class="logo" href="{{inicio}}#inicio" aria-label="{{nombre}}, inicio">{{logo}}</a>
+  <nav class="menu" id="menu" aria-label="Principal">{{menu}}</nav>
+  <a class="boton" href="{{inicio}}#contacto">Auditoría gratis</a>
+  <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+</div></header>
+
+{{contenido}}
+
+<footer class="pie negra"><div class="ancho">
+  <div class="firma"><a class="logo" href="{{inicio}}#inicio" aria-label="{{nombre}}, inicio">{{logo}}</a><p>{{cierre}}</p></div>
+  <nav class="mapa" aria-label="Apartados">{{menu}}<a href="{{inicio}}#contacto">Contacto</a></nav>
+  <div class="legales">
+    <span class="falta">Falta el aviso legal</span>
+    <span class="falta">Falta la política de privacidad</span>
+    <span class="falta">Falta la política de cookies</span>
+    <p>{{estado}}</p>
+  </div>
+</div></footer>
+
+{{interruptor}}<div id="cursor" class="fuera" aria-hidden="true"><i></i><span></span></div>
+
+<script src="{{raiz}}web.js" defer></script>
+</body>
+</html>

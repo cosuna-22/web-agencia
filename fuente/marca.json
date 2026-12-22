@@ -1,0 +1,32 @@
+{
+  "_nota": "Único sitio para cambiar nombre, logo, contacto y orden de los apartados. Lo vacío sale en la web como hueco señalado. Si 'logo' queda vacío, se escribe el nombre con la letra de la marca. 'efectos' enciende o quita el movimiento añadido e 'interruptor' añade un botón para comparar con y sin ellos. 'publicada': false pone el noindex en todas las páginas. Después: python3 construir.py",
+  "nombre": "Zalagardo",
+  "persona": "Carlos Osuna",
+  "logo": "logo.svg",
+  "icono": "icono.svg",
+  "dominio": "cosuna-22.github.io/web-agencia",
+  "telefono": "",
+  "correo": "",
+  "zona": "Zaragoza",
+  "titular": [["Que se", "entere"], ["todo el", "mundo."]],
+  "que_es": "Marketing para negocios pequeños",
+  "cierre": "Marketing que se entiende. Resultados que se ven.",
+  "descripcion": "Marketing en Zaragoza para tiendas, peluquerías y estética. Que te encuentren en Google y tus clientes vuelvan. 180 € al mes sin IVA y auditoría gratis.",
+  "origen_titulo": "¿Por qué Zalagardo?",
+  "origen": "En Cortes de Aragón, el pueblo de Teruel del que vengo, a la gente nos llaman zalagardos. Suena a lío, ya lo sé. Pero se queda en la cabeza, y de eso va este trabajo.",
+  "publicada": false,
+  "efectos": true,
+  "interruptor": false,
+  "apartados": [
+    ["que-hago", "Qué hago"],
+    ["jerga", "Sin jerga"],
+    ["precios", "Precios"],
+    ["informe", "El informe"],
+    ["ia", "Uso de la IA"],
+    ["quien-soy", "Quién soy"],
+    ["preguntas", "Preguntas"],
+    ["consejos", "Consejos"],
+    ["consejo", ""],
+    ["contacto", ""]
+  ]
+}
