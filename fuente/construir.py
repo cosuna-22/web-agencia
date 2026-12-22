@@ -72,7 +72,7 @@ grafo = [org] + ([{'@type': 'WebSite', 'name': M['nombre'], 'url': sitio, 'inLan
 # Apartados: se ordenan y se quitan desde marca.json
 secciones = {re.search(r'id="([^"]+)"', s).group(1): s for s in re.findall(r'<section class="banda.*?</section>', T, re.S)}
 i, j = T.index('<div id="apartados">') + 20, T.index('</div>\n</main>')
-T = T[:i] + '\n\n' + '\n\n'.join(secciones[a] for a, _ in M['apartados']) + '\n\n' + T[j:]
+T = T[:i] + '\n\n' + '\n\n'.join(secciones[a] for a, *_ in M['apartados']) + '\n\n' + T[j:]
 
 # Efectos: se encienden antes de pintar. La entrada sale una vez por visita y nunca si se llega a un apartado concreto
 ARRANQUE = '''<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const c=document.documentElement.classList;c.add('efectos');let v=0;try{v=sessionStorage.entrada;sessionStorage.entrada=1}catch{}if(!v&&!location.hash)c.add('entrar')}</script>
@@ -93,7 +93,8 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'interruptor': '<aside aria-label="Prueba de efectos"><button id="interruptor" type="button" role="switch" aria-checked="true">Efectos</button></aside>\n' if M['interruptor'] and M['efectos'] else '',
   'logo': logo, 'simbolo': simbolo,
   'pregunta_zona': f"<details><summary>¿En qué zona trabajas?</summary><p><strong>En toda {e(M['zona'])}.</strong> Voy a tu negocio para ver cómo trabajas y contarte los resultados en persona.</p></details>" if M['zona'] else '',
-  'menu': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t in M['apartados'] if t),
+  'menu': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *pie in M['apartados'] if t and not pie),
+  'mapa': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *_ in M['apartados'] if t),
   'estado': '' if M['publicada'] else 'Web en pruebas.',
   'aviso_pruebas': '' if M['publicada'] else '<p class="ayuda">Web en pruebas: este formulario todavía no envía ni guarda nada.</p>\n    ',
   'titular': ' '.join(f'<span>{e(l)}</span>' for l in lineas),
@@ -180,7 +181,7 @@ for k, d in enumerate(consejos):
     art = {'@type': 'BlogPosting', 'headline': d['titulo'], 'description': d['descripcion'], 'datePublished': d['fecha'], 'dateModified': d.get('actualizado', d['fecha']), 'inLanguage': 'es',
            'author': {'@type': 'Person', 'name': M['persona']}, 'publisher': {'@type': 'Organization', 'name': M['nombre']}}
     if sitio: art |= {'mainEntityOfPage': sitio + ruta, 'image': sitio + 'compartir.png'}
-    urls.append(pagina(ruta, CONSEJO, f"{d['titulo']} | {M['nombre']}", d['descripcion'], [art] + ([migas(inicio, ('Consejos', 'consejos/'), (d['titulo'], ruta))] if sitio else []), 'article',
+    urls.append(pagina(ruta, CONSEJO, d['titulo'] + (f" | {M['nombre']}" if len(d['titulo']) < 55 else ''), d['descripcion'], [art] + ([migas(inicio, ('Consejos', 'consejos/'), (d['titulo'], ruta))] if sitio else []), 'article',
         c_titulo=e(d['titulo']), c_fecha=d['fecha'], c_fecha_larga=d['larga'], c_minutos=d['minutos'], c_texto=a_html(d['cuerpo']), c_siguiente=siguiente))
 
 # ---------- Archivos sueltos ----------
