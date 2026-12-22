@@ -1,5 +1,5 @@
 """Genera la web en ../docs a partir de marca.json, las plantillas y los textos de consejos/. Uso: python3 construir.py"""
-import datetime, html, json, re, shutil, pathlib
+import datetime, hashlib, html, json, re, shutil, pathlib
 AQUI = pathlib.Path(__file__).parent
 M = json.loads((AQUI / 'marca.json').read_text())
 SALIDA = AQUI.parent / 'docs'
@@ -79,7 +79,7 @@ if trazo:  # el trazo del logo, estirado al ancho de cada palabra
     subrayado = '<svg aria-hidden="true"><use href="#trazo"/></svg>'
 T = re.sub(r'\[\[(.+?)\]\]', lambda m: f'<span class="clave">{m[1]}{subrayado}</span>', T)
 
-V = {k: e(v) for k, v in M.items() if isinstance(v, str)} | {
+V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hexdigest()[:8]} | {k: e(v) for k, v in M.items() if isinstance(v, str)} | {
   'en_zona': f" en {e(M['zona'])}" if M['zona'] else '',
   'robots': '' if M['publicada'] else '<meta name="robots" content="noindex,nofollow">',
   'arranque': ARRANQUE if M['efectos'] else '',
@@ -95,7 +95,7 @@ V = {k: e(v) for k, v in M.items() if isinstance(v, str)} | {
   'filas_despues': ''.join(fila(frase, k + 6, k) for k in range(5)),
   'filas_eco': ''.join(fila('Pide tu auditoría gratis.', k + 2, k) for k in range(2)),
   'botones_jerga': ''.join(f'<button type="button">{p}</button>' for p, _, _ in JERGA),
-  'definiciones': ''.join(f'<div><dt>{p}</dt><dd class="es">{c}</dd><dd class="falta-o-no">¿Te hace falta? {f}</dd></div>' for p, c, f in JERGA),
+  'definiciones': ''.join(f'<div><dt>{p}</dt><dd class="es">{c}</dd><dd class="falta-o-no"><b>¿Te hace falta?</b> {f}</dd></div>' for p, c, f in JERGA),
   'medidas': ''.join(f'<div class="medida"><h4>{t}</h4>{barra("", "Mes pasado", a, max(a, b))}{barra("este", "Este mes", b, max(a, b))}</div>' for t, a, b in MEDIDAS),
   'c_telefono': f'<a href="tel:{e(M["telefono"].replace(" ", ""))}">{e(M["telefono"])}</a>' if M['telefono'] else falta('Falta el teléfono'),
   'c_correo': f'<a href="mailto:{e(M["correo"])}">{e(M["correo"])}</a>' if M['correo'] else falta('Falta el correo'),

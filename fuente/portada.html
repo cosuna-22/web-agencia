@@ -23,14 +23,15 @@
 </section>
 
 <section class="banda beige" id="jerga"><div class="ancho">
-  <h2>Traductor de marketing a español.</h2>
-  <p class="intro">Toca esa palabra que te soltaron en una reunión. Te digo qué significa y si te hace falta.</p>
-</div>
+  <div class="titulo"><h2>Traductor de marketing a español.</h2>
+  <p class="intro">Toca esa palabra que te soltaron en una reunión. Te digo qué significa y si te hace falta.</p></div>
   <div class="traductor">
-    <div class="palabras" id="palabras" role="group" aria-label="Palabras de marketing" hidden>{{botones_jerga}}</div>
-    <dl class="claro negra" id="definiciones" aria-live="polite">{{definiciones}}</dl>
+    <div class="origen" hidden><p class="idioma" id="de">De marketing</p>
+      <div class="tira"><div class="palabras" id="palabras" role="group" aria-labelledby="de">{{botones_jerga}}</div></div></div>
+    <div class="destino negra"><p class="idioma">A español</p>
+      <dl class="claro" id="definiciones" aria-live="polite">{{definiciones}}</dl></div>
   </div>
-</section>
+</div></section>
 
 <section class="banda" id="precios"><div class="ancho">
   <h2>Cuánto cuesta.</h2>

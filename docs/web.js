@@ -27,9 +27,9 @@ $$('main section').forEach(s => vista.observe(s));
 const pal = $('#palabras');
 if (pal) {
   const bs = [...pal.children], ds = [...$('#definiciones').children];
-  const decir = i => { bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ds.forEach((d, k) => { d.hidden = k !== i; }); };
+  const decir = i => { bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); ds.forEach((d, k) => d.classList.toggle('sale', k === i)); };
   bs.forEach((b, i) => { b.onclick = () => decir(i); });
-  pal.hidden = false; $('#definiciones').classList.add('una'); decir(0);
+  $('.origen').hidden = false; $('#definiciones').classList.add('una'); decir(0);
 }
 
 /* Formularios de prueba: avisan de los errores, pero no envían ni guardan nada */
