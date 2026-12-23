@@ -61,10 +61,10 @@ main:focus{outline:none}
 .grito{order:1;background:var(--negro);color:var(--blanco);font-size:var(--f);line-height:1;letter-spacing:-.035em;white-space:nowrap;padding:.2em var(--borde) .26em}
 .filas.despues{order:2}
 /* Debajo de la frase, filas enteras: así la franja no corta letras por abajo */
-@supports(height:round(1px,1px)){@media(min-height:600px){.portada .fija{--resto:calc(var(--cab) + var(--f)*1.5 + 150px)}.filas.despues{flex:none;height:calc(max(1,round(nearest,(100svh - var(--resto))/(var(--f)*2.24),1))*var(--f)*1.12 + var(--f)*.12)}
-  @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 280px)}}}}
-.que-es{order:3;background:var(--blanco);font-size:clamp(23px,2.3vw,38px);line-height:1.15;letter-spacing:-.025em;padding:clamp(22px,3.4svh,36px) var(--borde) 0}
-.portada .texto{order:4;background:var(--blanco);display:flex;justify-content:space-between;align-items:end;gap:20px 5vw;padding:clamp(12px,1.1vw,22px) var(--borde) clamp(26px,4.4svh,46px)}
+@supports(height:round(1px,1px)){@media(min-height:600px){.portada .fija{--resto:calc(var(--cab) + var(--f)*1.5 + 110px + 11svh)}.filas.despues{flex:none;height:calc(max(1,round(nearest,(100svh - var(--resto))/(var(--f)*2.24),1))*var(--f)*1.12 + var(--f)*.12)}
+  @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 300px)}}}}
+.que-es{order:3;background:var(--blanco);font-size:clamp(23px,2.3vw,38px);line-height:1.15;letter-spacing:-.025em;padding:clamp(34px,6.4svh,68px) var(--borde) 0}
+.portada .texto{order:4;background:var(--blanco);display:flex;justify-content:space-between;align-items:end;gap:20px 5vw;padding:clamp(14px,1.2vw,26px) var(--borde) clamp(30px,5svh,54px)}
 .portada p{font-size:clamp(19px,1.5vw,29px);line-height:1.42;max-width:27em}
 
 /* Tres pasos: pasan de lado mientras se baja */
