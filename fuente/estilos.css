@@ -62,7 +62,7 @@ main:focus{outline:none}
 .fila{position:relative;flex:none;width:max-content;white-space:nowrap;font-weight:800;font-size:var(--f);letter-spacing:-.045em;line-height:1.12;transform:translateX(var(--x))}
 .fila::before,.fila::after{content:attr(data-t)}
 .fila::before{display:inline-block;color:var(--beige);-webkit-text-stroke:max(2px,.032em) var(--negro);paint-order:stroke fill}
-.fila::after{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.fila::after{position:absolute;inset:0;clip-path:inset(-9% 100% -9% 0)}
 .portada h1{display:contents}
 .grito{grid-area:2/1/auto/-1;background:var(--negro);color:var(--blanco);font-size:var(--f);line-height:1;letter-spacing:-.035em;white-space:nowrap;padding:.2em var(--borde) .26em}
 .filas.despues{grid-row:3}
@@ -159,7 +159,7 @@ main:focus{outline:none}
 
 /* Quién soy */
 .quien{padding:0;display:grid;grid-template-columns:calc(var(--borde) + (100% - 2*var(--borde) - var(--g))*5/12 + var(--g)/2) minmax(0,1fr)}
-.foto{display:grid;place-items:center;background:var(--negro);color:var(--blanco);text-align:center;padding:24px}
+.foto{display:grid;place-items:center;background:var(--gris);color:var(--blanco);text-align:center;padding:24px}
 .yo{padding:var(--a3) var(--borde) var(--a3) calc(var(--g)/2)}
 .yo p{font-size:var(--t3);line-height:1.5;max-width:33em;margin-top:1.1em}
 .yo h2+p{margin-top:var(--a1)}
@@ -243,8 +243,8 @@ output{display:block;font-weight:600;min-height:1.5em}
     .eco{view-timeline:--eco}.eco .fila{animation:correr linear both;animation-timeline:--eco}
     .eco .fila::before,.eco .fila::after{animation:llenar linear both;animation-timeline:--eco;animation-range:cover calc(25% + var(--d)*12%) cover calc(60% + var(--d)*12%)}.eco .fila::before{animation-name:vaciar}
     @keyframes correr{to{transform:translateX(calc(var(--x) + var(--va)))}}
-    @keyframes llenar{to{clip-path:inset(0)}}
-    @keyframes vaciar{from{clip-path:inset(0 -1% 0 0)}to{clip-path:inset(0 -1% 0 100%)}}
+    @keyframes llenar{to{clip-path:inset(-9% 0)}}
+    @keyframes vaciar{from{clip-path:inset(-9% -1% -9% 0)}to{clip-path:inset(-9% -1% -9% 100%)}}
     @media(min-height:600px){
       .portada{height:200svh;view-timeline:--boca}.portada .fija{position:sticky;top:0}
       .portada .fila{animation:correr linear both;animation-timeline:--boca;animation-range:contain}
@@ -318,8 +318,8 @@ body:has(#interruptor) .legales{padding-bottom:50px}
 .titulares a:focus-visible{outline-offset:-6px}
 .efectos .titulares a{transition:background-size .45s cubic-bezier(.6,0,.2,1),color .2s linear .08s}
 .negra .titulares,.negra .titulares a{border-color:#fff6}.negra .titulares a{background-image:linear-gradient(var(--blanco),var(--blanco))}.negra .titulares a:is(:hover,:focus-visible){color:var(--negro)}
-#consejos{padding-bottom:0}
-#consejos .mas{padding-block:var(--a2) var(--a3)}
+@media(min-width:861px){#consejos .siguiente{display:grid;grid-template-columns:var(--cinco);column-gap:var(--g);align-items:baseline}#consejos .siguiente b{margin:0}}
+#consejos .siguiente{background:none}#consejos .siguiente span{font-size:var(--t3)}#consejos .siguiente b{font-size:var(--t5);line-height:1.12;letter-spacing:-.03em;max-width:none}
 .cabeza{background:var(--beige);padding:calc(var(--cab) + clamp(52px,6vw,120px)) var(--borde) var(--a2)}
 .cabeza h1{font-size:clamp(40px,5.6vw,112px);max-width:13em}
 .cabeza p{margin-top:var(--a1);font-size:var(--t3)}

@@ -4,6 +4,19 @@
   <p>Marketing sencillo para tiendas, peluquerías y centros de estética.</p>
 </header>
 <ul class="titulares lista-consejos">{{todos}}</ul>
+<section class="banda beige" id="consejo"><div class="ancho doble">
+  <div>
+    <h2>El mejor consejo del mes, en tu correo.</h2>
+    <p class="intro"><strong>Un solo correo al mes</strong> con lo que más te puede servir. Es corto, <strong>es gratis</strong> y te borras cuando quieras.</p>
+  </div>
+  <form id="f-consejo" novalidate>
+    <div class="campo"><label for="c-correo">Tu correo</label><input id="c-correo" name="correo" type="email" autocomplete="email" required aria-describedby="c-correo-error" data-error="Escribe un correo completo, como nombre@ejemplo.es."><p class="error" id="c-correo-error" hidden></p></div>
+    <div class="campo"><label class="permiso"><input id="c-permiso" name="permiso" type="checkbox" required aria-describedby="c-permiso-error" data-error="Marca la casilla para que pueda escribirte."><span>Quiero recibir el consejo mensual por correo.</span></label><p class="error" id="c-permiso-error" hidden></p></div>
+    <p class="legal"><span class="falta">Falta la información de privacidad: quién guarda tus datos, para qué y cómo borrarlos</span></p>
+    {{aviso_pruebas}}<button class="boton" type="submit">Recibir el consejo</button>
+    <output id="c-aviso"></output>
+  </form>
+</div></section>
 <section class="cierre negra" aria-labelledby="cierre">
   <h2 id="cierre">¿Prefieres que lo haga yo?</h2>
   <p class="intro">Empieza por la auditoría gratis: una hoja con <strong>tres cosas que arreglar</strong> y cómo hacerlo.</p>

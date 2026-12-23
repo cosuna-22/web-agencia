@@ -1,6 +1,6 @@
 # Web de la agencia
 
-Web de una sola portada con un apartado de consejos semanales. Está en pruebas: todas las páginas llevan `noindex`.
+Una página principal corta, una página «Cómo trabajo» y un apartado de consejos semanales con el newsletter. Está en pruebas: todas las páginas llevan `noindex`.
 
 - `docs/`: la web ya montada. Es lo que sirve GitHub Pages. No se edita a mano.
 - `fuente/`: de aquí sale todo. `marca.json` tiene el nombre, el logo, el contacto y el orden de los apartados.

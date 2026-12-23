@@ -84,7 +84,9 @@ if trazo:  # el trazo del logo, estirado al ancho de cada palabra
     xs, ys = zip(*((float(a), float(b)) for a, b in re.findall(r'[ML](-?[\d.]+) (-?[\d.]+)', trazo[1])))
     simbolo += f'<svg hidden><symbol id="trazo" preserveAspectRatio="none" viewBox="{min(xs):.0f} {min(ys):.0f} {max(xs) - min(xs):.0f} {max(ys) - min(ys):.0f}"><path fill="currentColor" d="{trazo[1]}"/></symbol></svg>\n'
     subrayado = '<svg aria-hidden="true"><use href="#trazo"/></svg>'
-T = re.sub(r'\[\[(.+?)\]\]', lambda m: f'<span class="clave">{m[1]}{subrayado}</span>', T)
+claves = lambda s: re.sub(r'\[\[(.+?)\]\]', lambda m: f'<span class="clave">{m[1]}{subrayado}</span>', s)
+T = claves(T)
+paginas = ''.join(f'<a href="{{{{raiz}}}}{r}">{e(t)}</a>' for r, t in M['paginas'])
 
 MONTAJE = hashlib.md5(b''.join(f.read_bytes() for f in sorted(pathlib.Path(__file__).parent.rglob('*')) if f.suffix in ('.html', '.css', '.js', '.json', '.md', '.py', '.svg'))).hexdigest()[:8]
 V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hexdigest()[:8]} | {k: e(v) for k, v in M.items() if isinstance(v, str)} | {
@@ -96,8 +98,8 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'interruptor': '<aside aria-label="Prueba de efectos"><button id="interruptor" type="button" role="switch" aria-checked="true">Efectos</button></aside>\n' if M['interruptor'] and M['efectos'] else '',
   'logo': logo, 'simbolo': simbolo,
   'pregunta_zona': f"<details><summary>¿En qué zona trabajas?</summary><p><strong>En toda {e(M['zona'])}.</strong> Voy a tu negocio para ver cómo trabajas y contarte los resultados en persona.</p></details>" if M['zona'] else '',
-  'menu': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *pie in M['apartados'] if t and not pie),
-  'mapa': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *_ in M['apartados'] if t),
+  'menu': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *pie in M['apartados'] if t and not pie) + paginas,
+  'mapa': ''.join(f'<a href="{{{{inicio}}}}#{a}">{e(t)}</a>' for a, t, *_ in M['apartados'] if t) + paginas,
   'estado': '' if M['publicada'] else 'Web en pruebas.',
   'aviso_pruebas': '' if M['publicada'] else '<p class="ayuda">Web en pruebas: este formulario todavía no envía ni guarda nada.</p>\n    ',
   'titular': ' '.join(f'<span>{e(l)}</span>' for l in lineas),
@@ -148,6 +150,7 @@ for f in sorted((AQUI / 'consejos').glob('*.md')):
     consejos.append(d | {'slug': re.sub(r'^\d+-', '', f.stem), 'cuerpo': cuerpo, 'larga': f'{dia} de {MESES[m - 1]} de {a}', 'minutos': NUMEROS[minutos] + (' minuto' if minutos == 1 else ' minutos')})
 consejos.sort(key=lambda d: d['fecha'], reverse=True)  # el más nuevo, primero; con la misma fecha, por número
 
+def enlace(d, texto): return f'<a class="siguiente" href="{{{{raiz}}}}consejos/{d["slug"]}/"><span>{texto}</span><b>{e(d["titulo"])}</b></a>'
 def titulares(lista, h): return ''.join(f'<li><a href="{{{{raiz}}}}consejos/{d["slug"]}/"><{h}>{e(d["titulo"])}</{h}><span>{e(d["descripcion"])}</span></a></li>' for d in lista)
 
 # ---------- Páginas ----------
@@ -164,6 +167,7 @@ def pagina(ruta, contenido, titulo, descripcion, datos, tipo='website', **mas):
         meta = (f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:image" content="{sitio}compartir.png">\n<meta property="og:image:width" content="1200">\n'
                 f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{e(frase)}">\n<meta name="twitter:card" content="summary_large_image">')
     v = V | {'raiz': raiz, 'inicio': '' if es_portada else raiz, 'canonica': meta, 'p_titulo': e(titulo), 'p_descripcion': e(descripcion), 'p_tipo': tipo,
+             'menu': V['menu'].replace(f'<a href="{{{{raiz}}}}{ruta}">', f'<a href="{{{{raiz}}}}{ruta}" aria-current="page">'),
              'p_entrada': ENTRADA if es_portada and M['efectos'] else '', 'contenido': contenido,
              'p_datos': json.dumps({'@context': 'https://schema.org', '@graph': datos}, ensure_ascii=False).replace('<', '\\u003c')} | mas
     if not es_portada: v['arranque'] = V['arranque'].replace("let v=0;try{v=sessionStorage.entrada;sessionStorage.entrada=1}catch{}if(!v&&!location.hash)c.add('entrar')", '')
@@ -172,15 +176,17 @@ def pagina(ruta, contenido, titulo, descripcion, datos, tipo='website', **mas):
     destino.write_text(rellenar(BASE, v)); print(destino.relative_to(SALIDA.parent))
     return url
 
-urls = [pagina('', T, f"{M['nombre']} | {M['que_es']}" + (f" en {M['zona']}" if M['zona'] else ''), M['descripcion'], grafo, ultimos=titulares(consejos[:3], 'h3'))]
+urls = [pagina('', T, f"{M['nombre']} | {M['que_es']}" + (f" en {M['zona']}" if M['zona'] else ''), M['descripcion'], grafo, ultimo=enlace(consejos[0], 'El último consejo'))]
 migas = lambda *p: {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': t, 'item': sitio + r} for n, (t, r) in enumerate(p)]}
 inicio = (M['nombre'], '')
+urls.append(pagina('como-trabajo/', claves(leer('como-trabajo.html')), f"Cómo trabajo | {M['nombre']}", f"Quién es {M['persona']}, para qué usa la inteligencia artificial en {M['nombre']} y respuestas sobre precios, anuncios y permisos.",
+    [{'@type': 'AboutPage', 'name': 'Cómo trabajo', 'inLanguage': 'es', 'about': {'@type': 'Organization', 'name': M['nombre']}} | ({'url': sitio + 'como-trabajo/'} if sitio else {})] + ([migas(inicio, ('Cómo trabajo', 'como-trabajo/'))] if sitio else [])))
 urls.append(pagina('consejos/', INDICE, f"Consejos de marketing para negocios pequeños | {M['nombre']}", 'Un consejo cada semana para tiendas, peluquerías y centros de estética: qué escribir a tus clientes, cómo pedir reseñas y cómo tener al día tu ficha de Google.',
     [migas(inicio, ('Consejos', 'consejos/'))] if sitio else [], todos=titulares(consejos, 'h2')))
 for k, d in enumerate(consejos):
     ruta = f"consejos/{d['slug']}/"
     sig = consejos[(k + 1) % len(consejos)]
-    siguiente = f'<a class="siguiente" href="{{{{raiz}}}}consejos/{sig["slug"]}/"><span>Sigue leyendo</span><b>{e(sig["titulo"])}</b></a>' if len(consejos) > 1 else ''
+    siguiente = enlace(sig, 'Sigue leyendo') if len(consejos) > 1 else ''
     art = {'@type': 'BlogPosting', 'headline': d['titulo'], 'description': d['descripcion'], 'datePublished': d['fecha'], 'dateModified': d.get('actualizado', d['fecha']), 'inLanguage': 'es',
            'author': {'@type': 'Person', 'name': M['persona']}, 'publisher': {'@type': 'Organization', 'name': M['nombre']}}
     if sitio: art |= {'mainEntityOfPage': sitio + ruta, 'image': sitio + 'compartir.png'}

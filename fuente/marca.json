@@ -1,5 +1,5 @@
 {
-  "_nota": "Único sitio para cambiar nombre, logo, contacto y orden de los apartados. Lo vacío sale en la web como hueco señalado. Si 'logo' queda vacío, se escribe el nombre con la letra de la marca. 'efectos' enciende o quita el movimiento añadido e 'interruptor' añade un botón para comparar con y sin ellos. 'publicada': false pone el noindex en todas las páginas. En 'apartados', la tercera palabra 'pie' quita ese enlace del menú de arriba y lo deja solo al final de la página. Después: python3 construir.py",
+  "_nota": "Único sitio para cambiar nombre, logo, contacto y orden de los apartados. Lo vacío sale en la web como hueco señalado. Si 'logo' queda vacío, se escribe el nombre con la letra de la marca. 'efectos' enciende o quita el movimiento añadido e 'interruptor' añade un botón para comparar con y sin ellos. 'publicada': false pone el noindex en todas las páginas. En 'apartados', la tercera palabra 'pie' quita ese enlace del menú de arriba y lo deja solo al final de la página. 'paginas' son las páginas aparte que salen en los menús. Después: python3 construir.py",
   "nombre": "Zalagardo",
   "persona": "Carlos Osuna",
   "logo": "logo.svg",
@@ -22,11 +22,13 @@
     ["jerga", "Sin jerga", "pie"],
     ["precios", "Precios"],
     ["informe", "El informe"],
-    ["ia", "Uso de la IA", "pie"],
-    ["quien-soy", "Quién soy"],
+    ["quien-soy", "Quién soy", "pie"],
     ["preguntas", "Preguntas"],
-    ["consejos", "Consejos"],
-    ["consejo", ""],
+    ["consejos", ""],
     ["contacto", ""]
+  ],
+  "paginas": [
+    ["como-trabajo/", "Cómo trabajo"],
+    ["consejos/", "Consejos"]
   ]
 }

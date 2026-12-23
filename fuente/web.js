@@ -22,7 +22,7 @@ document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFram
 
 /* Marca en el menú el apartado que se está viendo */
 const vista = new IntersectionObserver(es => es.forEach(e => {
-  const a = $('#menu a[href$="#' + e.target.id + '"]');
+  const a = $('#menu a[href="#' + e.target.id + '"]');
   if (!a) return;
   if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
 }), { rootMargin: '-45% 0px -54% 0px' });
