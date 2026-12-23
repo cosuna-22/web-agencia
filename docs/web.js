@@ -144,4 +144,16 @@ if (inter) inter.onclick = () => {
   poner(!hay()); estrenar();
   if (hay() && scrollY < innerHeight) { raiz.classList.add('entrar'); entrar(); }
 };
+
+/* Web en pruebas: el navegador guarda cada página unos minutos. Si ya hay una versión más nueva, se recarga sola */
+const montaje = document.documentElement.dataset.montaje;
+if (montaje) {
+  const alDia = async () => {
+    if (document.hidden || $$('form input:not([type=checkbox]), form textarea').some(c => c.value)) return;
+    const nueva = (await fetch(location.pathname, { cache: 'reload' }).then(r => r.ok ? r.text() : '', () => '')).match(/data-montaje="(\w+)"/)?.[1];
+    if (nueva && nueva !== montaje && sessionStorage.montaje !== nueva) { sessionStorage.montaje = nueva; location.reload(); }
+  };
+  alDia();
+  document.addEventListener('visibilitychange', alDia);
+}
 }

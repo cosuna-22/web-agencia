@@ -68,7 +68,7 @@ main:focus{outline:none}
 .portada p{font-size:clamp(19px,1.5vw,29px);line-height:1.42;max-width:27em}
 
 /* Tres pasos: pasan de lado mientras se baja */
-#que-hago{padding-block:var(--a2) 0}  /* sigue en blanco tras la portada: con el aire entero se veía un hueco */
+#que-hago{padding-block:var(--a1) 0}  /* sigue en blanco tras la portada: con el aire entero se veía un hueco */
 .carril{margin-top:var(--a2)}
 .paso{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(28px,3.4vw,56px) var(--borde);background:var(--beige);overflow:hidden}
 .paso:nth-child(2){background:var(--negro);color:var(--blanco)}.paso:nth-child(3){background:var(--blanco)}

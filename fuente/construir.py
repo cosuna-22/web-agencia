@@ -86,8 +86,11 @@ if trazo:  # el trazo del logo, estirado al ancho de cada palabra
     subrayado = '<svg aria-hidden="true"><use href="#trazo"/></svg>'
 T = re.sub(r'\[\[(.+?)\]\]', lambda m: f'<span class="clave">{m[1]}{subrayado}</span>', T)
 
+MONTAJE = hashlib.md5(b''.join(f.read_bytes() for f in sorted(pathlib.Path(__file__).parent.rglob('*')) if f.suffix in ('.html', '.css', '.js', '.json', '.md', '.py', '.svg'))).hexdigest()[:8]
 V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hexdigest()[:8]} | {k: e(v) for k, v in M.items() if isinstance(v, str)} | {
   'en_zona': f" en {e(M['zona'])}" if M['zona'] else '',
+  # En pruebas, cada página lleva la marca de su montaje: web.js la compara y recarga si hay una más nueva
+  'montaje': '' if M['publicada'] else f' data-montaje="{MONTAJE}"',
   'robots': '' if M['publicada'] else '<meta name="robots" content="noindex,nofollow">',
   'arranque': ARRANQUE if M['efectos'] else '',
   'interruptor': '<aside aria-label="Prueba de efectos"><button id="interruptor" type="button" role="switch" aria-checked="true">Efectos</button></aside>\n' if M['interruptor'] and M['efectos'] else '',
