@@ -1,6 +1,6 @@
 @font-face{font-family:Hanken;src:url(letra.woff2) format('woff2');font-weight:100 900;font-display:swap}
 /* Aire: a1, del titular al texto; a2, del texto a su bloque; a3, entre apartados. Todo lo demás sale de aquí */
-:root{--a1:clamp(26px,2.4vw,46px);--a2:clamp(44px,4.2vw,84px);--a3:clamp(84px,8vw,168px);color-scheme:light;--negro:#0b0b0b;--blanco:#fff;--beige:#ebe1d2;--gris:#5a554d;--borde:max(20px,4.4vw,(100vw - 1640px)/2);--apretado:-.035em;--cab:clamp(76px,5.3vw,106px)}
+:root{--a1:clamp(26px,2.4vw,46px);--a2:clamp(44px,4.2vw,84px);--a3:clamp(76px,6.6vw,140px);color-scheme:light;--negro:#0b0b0b;--blanco:#fff;--beige:#ebe1d2;--gris:#5a554d;--borde:max(20px,4.4vw,(100vw - 1640px)/2);--apretado:-.035em;--cab:clamp(76px,5.3vw,106px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blanco);color:var(--negro);font:clamp(18px,1.08vw,24px)/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
@@ -60,13 +60,16 @@ main:focus{outline:none}
 .portada h1{display:contents}
 .grito{order:1;background:var(--negro);color:var(--blanco);font-size:var(--f);line-height:1;letter-spacing:-.035em;white-space:nowrap;padding:.2em var(--borde) .26em}
 .filas.despues{order:2}
+/* Debajo de la frase, filas enteras: así la franja no corta letras por abajo */
+@supports(height:round(1px,1px)){@media(min-height:600px){.portada .fija{--resto:calc(var(--cab) + var(--f)*1.5 + 150px)}.filas.despues{flex:none;height:calc(max(1,round(nearest,(100svh - var(--resto))/(var(--f)*2.24),1))*var(--f)*1.12 + var(--f)*.12)}
+  @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 280px)}}}}
 .que-es{order:3;background:var(--blanco);font-size:clamp(23px,2.3vw,38px);line-height:1.15;letter-spacing:-.025em;padding:clamp(22px,3.4svh,36px) var(--borde) 0}
 .portada .texto{order:4;background:var(--blanco);display:flex;justify-content:space-between;align-items:end;gap:20px 5vw;padding:clamp(12px,1.1vw,22px) var(--borde) clamp(26px,4.4svh,46px)}
 .portada p{font-size:clamp(19px,1.5vw,29px);line-height:1.42;max-width:27em}
 
 /* Tres pasos: pasan de lado mientras se baja */
-#que-hago{padding-bottom:0}
-.carril{margin-top:var(--a3)}
+#que-hago{padding-block:var(--a2) 0}  /* sigue en blanco tras la portada: con el aire entero se veía un hueco */
+.carril{margin-top:var(--a2)}
 .paso{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(28px,3.4vw,56px) var(--borde);background:var(--beige);overflow:hidden}
 .paso:nth-child(2){background:var(--negro);color:var(--blanco)}.paso:nth-child(3){background:var(--blanco)}
 .paso h3{order:1;font-size:clamp(68px,21vw,380px);letter-spacing:-.065em;line-height:.86;white-space:nowrap;margin-left:-.05em}
@@ -336,3 +339,5 @@ body:has(#interruptor) .legales{padding-bottom:50px}
 .lista-consejos{margin-top:0;border-top:0}
 .lectura>h2+blockquote{margin-top:var(--a1)}
 @media(max-width:860px){.lectura>h2+blockquote{margin-top:0}}
+
+output:empty{position:absolute}  /* el aviso vacío no ocupa sitio */
