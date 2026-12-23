@@ -50,6 +50,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && cab.classList.conta
 
 /* Al llegar con un enlace a un apartado, la letra puede cargar después y mover la página: se vuelve a colocar, salvo que ya se haya tocado algo */
 let tocado = !location.hash;
+document.addEventListener('touchstart', () => {}, { passive: true });  // sin esto, Safari en iPhone no enseña el botón hundido
 ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { tocado = true; }, { once: true, passive: true }));
 document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (!tocado) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); })));
 
