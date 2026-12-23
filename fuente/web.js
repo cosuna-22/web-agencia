@@ -151,7 +151,7 @@ if (montaje) {
   const alDia = async () => {
     if (document.hidden || $$('form input:not([type=checkbox]), form textarea').some(c => c.value)) return;
     const nueva = (await fetch(location.pathname, { cache: 'reload' }).then(r => r.ok ? r.text() : '', () => '')).match(/data-montaje="(\w+)"/)?.[1];
-    if (nueva && nueva !== montaje && sessionStorage.montaje !== nueva) { sessionStorage.montaje = nueva; location.reload(); }
+    if (nueva && nueva !== montaje && Date.now() - (sessionStorage.recarga || 0) > 30000) { sessionStorage.recarga = Date.now(); location.reload(); }
   };
   alDia();
   document.addEventListener('visibilitychange', alDia);
