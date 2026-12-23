@@ -3,16 +3,49 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 
 /* Cabecera y menú */
 const cab = $('.cabecera'), abrir = $('.abrir');
-let antes = scrollY;
-const mirar = () => {
-  cab.classList.toggle('fuera', scrollY > ($('.portada')?.offsetHeight ?? 160) - 80 && scrollY > antes && !cab.classList.contains('abierta'));
-  antes = scrollY;
+/* El cristal se aclara o se oscurece según lo que tenga detrás: se mira el fondo en tres puntos */
+const oscuro = (x, y) => {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (cab.contains(el)) continue;
+    const [r, g, b, a = 1] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number);
+    if (a > .5) return r * .3 + g * .59 + b * .11 < 110;
+  }
+  return false;
 };
-addEventListener('scroll', mirar, { passive: true }); mirar();
-cab.addEventListener('focusin', () => cab.classList.remove('fuera'));
+let mirado = 0;
+const mirar = () => {
+  mirado = 0;
+  const y = cab.querySelector('.ancho').getBoundingClientRect(), medio = y.top + y.height / 2;
+  cab.classList.toggle('oscura', [.15, .5, .85].filter(p => oscuro(innerWidth * p, medio)).length > 1);
+};
+const pedir = () => { mirado ||= setTimeout(mirar, 80); };
+addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); mirar();
 const menu = si => { cab.classList.toggle('abierta', si); abrir.setAttribute('aria-expanded', si); abrir.textContent = si ? 'Cerrar' : 'Menú'; };
 abrir.onclick = () => menu(!cab.classList.contains('abierta'));
 cab.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+/* Lente: en Chrome y Edge el borde del cristal dobla lo que pasa por detrás. Safari y Firefox no saben hacerlo y se quedan con el desenfoque */
+if (navigator.userAgentData?.brands.some(b => b.brand === 'Chromium') && matchMedia('(min-width:861px) and (pointer:fine) and (prefers-reduced-transparency:no-preference)').matches) {
+  const barra = cab.querySelector('.ancho');
+  document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lente" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse"><feImage preserveAspectRatio="none" result="mapa"/><feDisplacementMap in="SourceGraphic" in2="mapa" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
+  const imagen = $('#lente feImage'), doblar = $('#lente feDisplacementMap'), lienzo = document.createElement('canvas'), c = lienzo.getContext('2d');
+  const tallar = () => {  // cada punto del borde mira hacia dentro; en el centro no cambia nada
+    const w = Math.round(barra.offsetWidth), h = Math.round(barra.offsetHeight), r = h / 2, banda = h * .42;
+    if (!w || (lienzo.width === w && lienzo.height === h)) return;
+    lienzo.width = w; lienzo.height = h;
+    const m = c.createImageData(w, h);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+      const dx = x + .5 - Math.min(Math.max(x + .5, r), w - r), dy = y + .5 - r, d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, Math.max(0, 1 - (r - d) / banda)) ** 2 * 127;
+      m.data[i] = 128 - dx / d * k; m.data[i + 1] = 128 - dy / d * k; m.data[i + 2] = 128; m.data[i + 3] = 255;
+    }
+    c.putImageData(m, 0, 0);
+    imagen.setAttribute('href', lienzo.toDataURL());
+    for (const [n, v] of [['x', 0], ['y', 0], ['width', w], ['height', h]]) imagen.setAttribute(n, v);
+    doblar.setAttribute('scale', h * .9);
+    document.documentElement.classList.add('lente');
+  };
+  new ResizeObserver(tallar).observe(barra);
+}
 addEventListener('keydown', e => { if (e.key === 'Escape' && cab.classList.contains('abierta')) { menu(false); abrir.focus(); } });
 
 /* Al llegar con un enlace a un apartado, la letra puede cargar después y mover la página: se vuelve a colocar, salvo que ya se haya tocado algo */

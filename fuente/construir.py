@@ -104,7 +104,7 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'aviso_pruebas': '' if M['publicada'] else '<p class="ayuda">Web en pruebas: este formulario todavía no envía ni guarda nada.</p>\n    ',
   'titular': ' '.join(f'<span>{e(l)}</span>' for l in lineas),
   'medidas_titular': f'--largo:{len(frase)};--largo-movil:{largo(lineas)}',
-  'filas_antes': ''.join(fila(frase, k, 4 - k) for k in range(5)),
+  'filas_antes': ''.join(fila(frase, k, 5 - k) for k in range(6)),
   'filas_despues': ''.join(fila(frase, k + 6, k) for k in range(5)),
   'filas_eco': ''.join(fila('Pide tu auditoría gratis.', k + 2, k) for k in range(2)),
   'botones_jerga': ''.join(f'<button type="button">{p}</button>' for p, _, _ in JERGA),
