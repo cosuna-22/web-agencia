@@ -128,8 +128,7 @@ const mensaje = el => {
   const s = el.closest('summary'); if (s) return s.parentElement.open ? 'Cerrar' : 'Abrir';
   if (el.closest('a[href*="consejos/"],.titulares a,.siguiente')) return 'Leer';
   if (el.closest('.logo')) return $('.portada') ? 'Arriba' : 'Inicio';
-  const fijo = el.closest('.carril')?.getBoundingClientRect();  // solo mientras los pasos van de lado
-  return fijo && fijo.height > innerHeight * 2 && fijo.top < 5 && fijo.bottom > innerHeight + 5 ? 'Sigue bajando' : '';
+  return '';
 };
 const mirarBajo = el => {
   if (!(el instanceof Element)) return;
@@ -165,6 +164,9 @@ addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && hay()) m
 addEventListener('scrollend', () => { if (hay() && raiz.classList.contains('con-raton')) mirarBajo(document.elementFromPoint(x, y)); });
 addEventListener('click', e => { if (hay() && raiz.classList.contains('con-raton')) requestAnimationFrame(() => mirarBajo(e.target)); });
 raiz.addEventListener('pointerleave', () => cur.classList.add('fuera'));
+
+/* Lo que se mueve solo tiene que poder pararse */
+$('#parar').addEventListener('click', e => { e.target.textContent = raiz.classList.toggle('quieto') ? 'Poner en marcha las letras' : 'Parar las letras que se mueven'; });
 
 /* Interruptor del prototipo */
 const inter = $('#interruptor');

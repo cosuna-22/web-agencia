@@ -42,7 +42,7 @@ def medida(k, titulo, antes, ahora, paso, toca):  # la barra negra es este mes y
 
 def fila(frase, k, orden):  # filas decorativas: el texto va en un atributo para no repetirlo en el contenido
     x, va = -34 - k * 17 % 40, -26 if k % 2 else 26
-    return f'<div class="fila" data-t="{e(" ".join([frase] * 5))}" style="--d:{orden};--x:{x}vw;--va:{va}vw"></div>'
+    return f'<div class="fila" data-t="{e((frase + " ") * 5)}" style="--d:{orden};--k:{k};--x:{x}vw;--va:{va}vw"></div>'
 
 largo = lambda l: max(map(len, l))
 lineas = [' '.join(l) for l in M['titular']]

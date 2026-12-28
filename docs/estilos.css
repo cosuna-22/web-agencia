@@ -78,7 +78,7 @@ main:focus{outline:none}
 .portada .fija{height:100svh;min-height:600px;display:grid;grid-template-columns:var(--borde) minmax(0,5fr) var(--g) minmax(0,7fr) var(--borde);grid-template-rows:minmax(0,1fr) auto auto auto;overflow:hidden;background:var(--beige);--f:calc((100vw - 2*var(--borde))/(var(--largo)*.46))}
 .filas{grid-column:1/-1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .filas.antes{grid-row:1;justify-content:end}
-.fila{position:relative;flex:none;width:max-content;white-space:nowrap;font-weight:800;font-size:var(--f);letter-spacing:-.045em;line-height:1.12;transform:translateX(var(--x))}
+.fila{position:relative;flex:none;width:max-content;white-space:pre;font-weight:800;font-size:var(--f);letter-spacing:-.045em;line-height:1.12;transform:translateX(var(--x))}
 .fila::before,.fila::after{content:attr(data-t)}
 .fila::before{display:inline-block;color:var(--beige);-webkit-text-stroke:max(2px,.032em) var(--negro);paint-order:stroke fill}
 .fila::after{position:absolute;inset:0;clip-path:inset(-9% 100% -9% 0)}
@@ -88,21 +88,25 @@ main:focus{outline:none}
 /* Debajo de la frase, filas enteras: así la franja no corta letras por abajo */
 @supports(height:round(1px,1px)){@media(min-height:600px){.portada .fija{--resto:calc(var(--cab) + var(--f)*1.5 + 105px + 13svh)}.filas.despues{height:calc(max(1,round(nearest,(100svh - var(--resto))/(var(--f)*2.24),1))*var(--f)*1.12 + var(--f)*.12)}
   @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 300px)}}}}
-.que-es{grid-area:4/2;font-size:var(--t4);line-height:1.15;letter-spacing:-.025em;text-wrap:balance;padding-top:clamp(30px,5svh,56px)}
-.portada .texto{grid-area:4/4;display:flex;justify-content:space-between;align-items:start;gap:20px var(--g);padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
+.que-es{grid-area:4/2/auto/5;max-width:15em;font-size:var(--t5);line-height:1.1;letter-spacing:-.035em;text-wrap:balance;padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
+.portada .texto{grid-area:4/4;display:flex;justify-content:end;align-items:start;gap:20px var(--g);padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
 .portada .boton{flex:none}
-.portada p{font-size:var(--t3);line-height:1.4;margin-top:-.15em}
 
-/* Tres pasos: pasan de lado mientras se baja */
+/* Después de la portada, una sola idea en grande y aire alrededor */
+.lema h2{font-size:clamp(46px,7.1vw,150px);letter-spacing:-.05em;line-height:.98}
+.lema .intro{margin:clamp(34px,3.4vw,68px) 0 0 calc((100% - var(--g))*5/12 + var(--g));max-width:27em}
+.efectos .lema h2:has(.clave)+.intro{margin-top:clamp(48px,4.6vw,92px)}
+
+/* Tres pasos, a la vista a la vez */
 #que-hago{padding-bottom:0}
-.carril{margin-top:var(--a2)}
-.paso{display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding:clamp(28px,3.4vw,56px) var(--borde);background:var(--beige);overflow:hidden}
-.paso:nth-child(2){background:var(--negro);color:var(--blanco)}.paso:nth-child(3){background:var(--blanco)}
-.paso h3{order:1;font-size:clamp(68px,21vw,380px);letter-spacing:-.065em;line-height:.86;white-space:nowrap;margin-left:-.05em}
-.paso>div{display:grid;gap:18px clamp(30px,5vw,110px)}
-.paso b{font-weight:800;font-size:clamp(30px,min(4.1vw,8.4svh),78px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
-.paso p{font-size:clamp(20px,min(2.1vw,4.2svh),39px);line-height:1.38;max-width:30em}
-@media(min-width:861px){.paso>div{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--a3)}
+.paso{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(70px,9vw,190px);padding:clamp(30px,3vw,60px) clamp(24px,2.6vw,54px);background:var(--beige)}
+.paso:first-child{padding-left:var(--borde)}
+.paso:nth-child(2){background:var(--negro);color:var(--blanco)}.paso:nth-child(3){background:var(--blanco);border-top:1px solid #0b0b0b26}
+.paso h3{font-size:clamp(52px,6.1vw,128px);letter-spacing:-.06em;line-height:.9;white-space:nowrap;margin-left:-.04em}
+.paso>div{display:grid;gap:clamp(12px,1vw,20px)}
+.paso b{font-weight:800;font-size:var(--t4);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+.paso p{font-size:var(--t3);line-height:1.4;max-width:24em}
 
 /* Traductor: palabras a un lado y traducción al otro. Todas las traducciones ocupan el mismo hueco, así no salta al cambiar */
 .titulo{display:grid;grid-template-columns:var(--cinco);gap:var(--a1) var(--g);align-items:start}
@@ -224,8 +228,9 @@ output{display:block;font-weight:600;min-height:1.5em}
 .mapa{display:flex;flex-wrap:wrap;gap:4px clamp(26px,2.2vw,46px);padding-block:clamp(20px,1.7vw,36px)}.mapa a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.mapa a:hover{text-decoration:underline;text-underline-offset:6px}
 .legales{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;padding-top:clamp(26px,2vw,42px);font-size:var(--t1)}
 .legales p{margin-left:auto;color:#c9c0b3}
+#parar{display:none;padding:8px 0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.efectos body:has(.fila) #parar{display:block}
 
-@media(max-width:1200px){.portada .texto{flex-direction:column}main section[id]{scroll-margin-top:20px}}
+@media(max-width:1200px){main section[id]{scroll-margin-top:20px}}
 @media(max-width:1100px){
   .abrir{display:block}
   .menu{display:none}
@@ -236,11 +241,11 @@ output{display:block;font-weight:600;min-height:1.5em}
 @media(max-width:860px){
   :root{--cab:72px;--sep:8px;--barra:58px;--bot:46px;--pad:14px}.cabecera .ancho{gap:16px}.cabecera .boton{font-size:17px}.logo svg{height:36px}.portada .fija{--f:calc((100vw - 2*var(--borde))/(var(--largo-movil)*.5))}#contacto{--f:calc(160vw/(var(--largo)*.47))}
   .grito span{display:block}
-  .portada .fija{grid-template-rows:minmax(0,1fr) auto auto auto auto}.que-es,.portada .texto{grid-column:2/-2}.portada .texto{grid-row:5;flex-direction:column;padding-top:16px}
+  .portada .fija{grid-template-rows:minmax(0,1fr) auto auto auto auto}.que-es,.portada .texto{grid-column:2/-2}.que-es{padding-bottom:0}.portada .texto{grid-row:5;flex-direction:column;padding-top:18px}
   .titulo,.traductor,.doble,.quien,.firma,.incluye{grid-template-columns:minmax(0,1fr)}.titulo .intro{margin:0}.efectos .titulo h2:has(.clave)+.intro{margin-top:.5em}.destino,.reparto p+p{padding-left:clamp(22px,2.5vw,50px)}.reparto p+p{padding-left:24px}
   .tira{overflow-x:auto;margin-inline:-22px;padding:4px 22px;margin-block:-4px;scrollbar-width:none}.palabras{width:39em}  /* dos filas que se deslizan */
   .otros,.reparto li{grid-template-columns:minmax(0,1fr)}.reparto li+li p{border:0}.reparto p{padding-block:24px 26px}.reparto span{margin-bottom:8px}
-  .cifra{font-size:33vw}.paso b{font-size:clamp(30px,8.6vw,46px)}.paso p{font-size:clamp(20px,5.7vw,28px)}
+  .cifra{font-size:33vw}.pasos{grid-template-columns:minmax(0,1fr)}.paso,.paso:first-child{gap:34px;padding:34px var(--borde) 38px}.paso h3{font-size:20vw}.lema .intro{margin-left:0}
   .hoja header{flex-direction:column-reverse}.numeros,.porque{grid-template-columns:minmax(0,1fr)}
   .numero,.porque,.uno .porque{grid-row:auto}.numero{padding-block:22px 26px}.numero+.porque+.numero{border-top:1px solid #0003}
   .uno .porque{display:none;padding-top:4px}.uno .porque.sale{display:grid}
@@ -260,26 +265,14 @@ output{display:block;font-weight:600;min-height:1.5em}
 @media(prefers-reduced-motion:no-preference){
   .boton{transition:transform .45s cubic-bezier(.2,1.6,.4,1),box-shadow .25s}.boton:active{transform:scale(.95);transition-duration:.09s}
   @media(hover:hover){.boton:hover:not(:active){transform:scale(1.03)}.boton:hover::after{transform:translateX(101%);transition:transform .8s cubic-bezier(.3,.1,.2,1)}}
-  @supports(animation-timeline:view()){
-    .eco{view-timeline:--eco}.eco .fila{animation:correr linear both;animation-timeline:--eco}
-    .eco .fila::before,.eco .fila::after{animation:llenar linear both;animation-timeline:--eco;animation-range:cover calc(25% + var(--d)*12%) cover calc(60% + var(--d)*12%)}.eco .fila::before{animation-name:vaciar}
-    @keyframes correr{to{transform:translateX(calc(var(--x) + var(--va)))}}
-    @keyframes llenar{to{clip-path:inset(-9% 0)}}
-    @keyframes vaciar{from{clip-path:inset(-9% -1% -9% 0)}to{clip-path:inset(-9% -1% -9% 100%)}}
-    @media(min-height:600px){
-      .portada{height:200svh;view-timeline:--boca}.portada .fija{position:sticky;top:0}
-      .portada .fila{animation:correr linear both;animation-timeline:--boca;animation-range:contain}
-      .portada .fila::before,.portada .fila::after{animation:llenar linear both;animation-timeline:--boca;animation-range:contain calc(var(--d)*13%) contain calc(var(--d)*13% + 34%)}
-      .portada .fila::before{animation-name:vaciar}
-      .carril{height:300svh;view-timeline:--carril;--ancho:86vw}
-      .ventana{position:sticky;top:0;height:100svh;overflow:hidden}
-      .pasos{display:flex;height:100%;width:max-content;animation:pasar linear both;animation-timeline:--carril;animation-range:contain 4% contain 96%}
-      .paso{width:var(--ancho);padding-block:clamp(90px,13svh,130px) clamp(40px,7svh,80px)}
-      .paso h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/2.85),44svh)}.paso:nth-child(3) h3{font-size:min(calc((var(--ancho) - 2*var(--borde))/4.2),44svh)}
-      @keyframes pasar{to{transform:translateX(calc(100vw - 3*var(--ancho)))}}
-      @media(max-width:860px){.carril{--ancho:90vw}}
-    }
-  }
+  /* Las filas corren solas y sin fin: se mueven justo una frase y vuelven a empezar sin que se note.
+     Cada pocos segundos se rellenan, primero las más cercanas a la frase: de boca en boca. */
+  .efectos .fila{animation:correr 36s linear calc(var(--k)*-7.9s) infinite}.efectos .fila:nth-child(even){animation-direction:reverse}
+  .efectos .fila::before,.efectos .fila::after{animation:llenar 14s cubic-bezier(.6,0,.3,1) calc(1.8s + var(--d)*1.5s) infinite}.efectos .fila::before{animation-name:vaciar}
+  .quieto .fila,.quieto .fila::before,.quieto .fila::after{animation-play-state:paused}
+  @keyframes correr{from{transform:none}to{transform:translateX(-20%)}}
+  @keyframes llenar{0%{clip-path:inset(-9% 100% -9% 0)}22%,28%{clip-path:inset(-9% 0)}50%,to{clip-path:inset(-9% 0 -9% 100%)}}
+  @keyframes vaciar{0%{clip-path:inset(-9% -1% -9% 0)}22%{clip-path:inset(-9% -1% -9% 100%)}22.01%,28%{clip-path:inset(-9% 100% -9% -1%)}50%,to{clip-path:inset(-9% 0 -9% -1%)}}
 }
 
 /* ===== Efectos. Solo con la clase «efectos» en <html>; sin ella la página queda igual que antes ===== */
