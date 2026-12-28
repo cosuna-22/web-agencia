@@ -87,7 +87,7 @@ main:focus{outline:none}
 .filas.despues{grid-row:3}
 /* Debajo de la frase, filas enteras: así la franja no corta letras por abajo */
 @supports(height:round(1px,1px)){@media(min-height:600px){.portada .fija{--resto:calc(var(--cab) + var(--f)*1.5 + 105px + 13svh)}.filas.despues{height:calc(max(1,round(nearest,(100svh - var(--resto))/(var(--f)*2.24),1))*var(--f)*1.12 + var(--f)*.12)}
-  @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 300px)}}}}
+  @media(max-width:860px){.portada .fija{--resto:calc(68px + var(--f)*2.46 + 330px)}}}}
 .que-es{grid-area:4/2/auto/5;max-width:15em;font-size:var(--t5);line-height:1.1;letter-spacing:-.035em;text-wrap:balance;padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
 .portada .texto{grid-area:4/4;display:flex;justify-content:end;align-items:start;gap:20px var(--g);padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
 .portada .boton{flex:none}
@@ -363,3 +363,26 @@ body:has(#interruptor) .legales{padding-bottom:50px}
 @media(max-width:860px){.lectura>h2+blockquote{margin-top:0}}
 
 output:empty{position:absolute}  /* el aviso vacío no ocupa sitio */
+
+/* Dos salidas en la portada: pedir la auditoría o mirar antes el precio */
+.dos{display:grid;gap:12px;flex:none}
+.boton.linea{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.boton.linea::before{display:none}
+.boton.linea:hover{background:var(--negro);color:var(--blanco)}
+
+/* Lo que se quiere mejorar, para tocar en vez de escribir */
+.mejoras{border:0;padding:0;margin:0;min-width:0}.mejoras legend{font-weight:600;padding:0;margin-bottom:10px}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.opciones label{position:relative;display:inline-flex;align-items:center;min-height:clamp(48px,3vw,62px);padding:0 1.15em;border:1.5px solid currentColor;border-radius:99px;cursor:pointer;transition:background-color .2s,color .2s}
+.opciones input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.opciones label:hover{background:#ffffff1f}.opciones label:has(:checked){background:var(--beige);border-color:var(--beige);color:var(--negro)}
+.opciones label:has(:focus-visible){outline:3px solid var(--beige);outline-offset:3px}
+.otra{display:grid;gap:10px;margin-top:8px}.mejoras:not(:has(#f-otra:checked)) .otra{display:none}
+
+/* El menú se recoge al bajar y vuelve al subir, al pasar por encima o con el teclado */
+@media(min-width:1101px){
+  .cabecera .ancho{margin-inline:auto;width:calc(100vw - 2*(var(--borde) - var(--pad)));transition:color .3s,width .5s cubic-bezier(.3,.9,.2,1)}
+  .menu{transition:opacity .25s .15s,visibility 0s .15s}
+  .cabecera.corta:not(:hover,:has(:focus-visible)) .ancho{width:clamp(400px,27vw,540px)}
+  .cabecera.corta:not(:hover,:has(:focus-visible)) .menu{position:absolute;opacity:0;visibility:hidden;transition:none}
+}
+@media(prefers-reduced-motion:reduce){.cabecera .ancho,.menu{transition:none}}

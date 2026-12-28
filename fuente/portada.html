@@ -4,7 +4,7 @@
   <h1><span class="grito">{{titular}}</span> <span class="que-es">{{que_es}}{{en_zona}}</span></h1>
   <div class="filas despues" aria-hidden="true">{{filas_despues}}</div>
   <div class="texto">
-    <a class="boton" href="#contacto">Pedir la auditoría gratis</a>
+    <div class="dos"><a class="boton" href="#contacto">Pedir la auditoría gratis</a><a class="boton linea" href="#precios">Ver precios</a></div>
   </div>
 </div></section>
 
@@ -101,7 +101,16 @@
     <div class="campo"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error" data-error="Escribe tu nombre."><p class="error" id="f-nombre-error" hidden></p></div>
     <div class="campo"><label for="f-negocio">Tu negocio</label><span class="ayuda" id="f-negocio-ayuda">Nombre y calle, para saber dónde ir.</span><input id="f-negocio" name="negocio" type="text" autocomplete="organization" required aria-describedby="f-negocio-ayuda f-negocio-error" data-error="Escribe el nombre de tu negocio."><p class="error" id="f-negocio-error" hidden></p></div>
     <div class="campo"><label for="f-contacto">Teléfono o correo</label><span class="ayuda" id="f-contacto-ayuda">El que más uses.</span><input id="f-contacto" name="contacto" type="text" required aria-describedby="f-contacto-ayuda f-contacto-error" data-error="Escribe un teléfono o un correo para poder contestarte."><p class="error" id="f-contacto-error" hidden></p></div>
-    <div class="campo"><label for="f-mensaje">¿Qué te gustaría mejorar? (opcional)</label><textarea id="f-mensaje" name="mensaje"></textarea></div>
+    <fieldset class="campo mejoras"><legend>¿Qué te gustaría mejorar? (opcional)</legend><span class="ayuda" id="f-mejoras-ayuda">Toca las que quieras.</span>
+      <div class="opciones">
+        <label><input type="checkbox" name="mejorar[]" value="Que me encuentren en Google">Que me encuentren en Google</label>
+        <label><input type="checkbox" name="mejorar[]" value="Que la gente vuelva">Que la gente vuelva</label>
+        <label><input type="checkbox" name="mejorar[]" value="Tener más reseñas">Tener más reseñas</label>
+        <label><input type="checkbox" name="mejorar[]" value="Saber si lo que hago funciona">Saber si lo que hago funciona</label>
+        <label><input type="checkbox" name="mejorar[]" value="No lo sé, míralo tú">No lo sé, míralo tú</label>
+        <label><input type="checkbox" name="mejorar[]" value="Otra cosa" id="f-otra">Otra cosa</label>
+      </div>
+      <div class="otra"><label for="f-mensaje">Cuéntamelo</label><textarea id="f-mensaje" name="mensaje"></textarea></div></fieldset>
     <p class="legal"><span class="falta">Falta la información de privacidad: quién guarda tus datos, para qué y cómo borrarlos</span></p>
     {{aviso_pruebas}}<button class="boton" type="submit">Pedir la auditoría gratis</button>
     <output id="aviso"></output>

@@ -19,6 +19,11 @@ const mirar = () => {
   cab.classList.toggle('oscura', [.15, .5, .85].filter(p => oscuro(innerWidth * p, medio)).length > 1);
 };
 const pedir = () => { mirado ||= setTimeout(mirar, 80); };
+let antes = scrollY;
+addEventListener('scroll', () => {  // al bajar estorba menos; al subir, vuelve entero
+  if (Math.abs(scrollY - antes) < 8) return;
+  cab.classList.toggle('corta', scrollY > antes && scrollY > innerHeight * .5); antes = scrollY;
+}, { passive: true });
 addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); mirar();
 const menu = si => { cab.classList.toggle('abierta', si); abrir.setAttribute('aria-expanded', si); abrir.textContent = si ? 'Cerrar' : 'Menú'; };
 abrir.onclick = () => menu(!cab.classList.contains('abierta'));
