@@ -106,7 +106,7 @@ V = {'version': hashlib.md5((leer('estilos.css') + leer('web.js')).encode()).hex
   'medidas_titular': f'--largo:{len(frase)};--largo-movil:{largo(lineas)}',
   'filas_antes': ''.join(fila(frase, k, 5 - k) for k in range(6)),
   'filas_despues': ''.join(fila(frase, k + 6, k) for k in range(5)),
-  'filas_eco': ''.join(fila('Pide tu auditoría gratis.', k + 2, k) for k in range(2)),
+  'filas_eco': ''.join(fila('Pide tu auditoría gratis.', k + 2, k) for k in range(1)),
   'botones_jerga': ''.join(f'<button type="button">{p}</button>' for p, _, _ in JERGA),
   'definiciones': ''.join(f'<div><dt>{p}</dt><dd class="es">{c}</dd><dd class="falta-o-no"><b>¿Te hace falta?</b> {f}</dd></div>' for p, c, f in JERGA),
   'medidas': ''.join(medida(k, *m) for k, m in enumerate(MEDIDAS)),
