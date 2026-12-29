@@ -122,6 +122,18 @@ const primera = new IntersectionObserver(es => es.forEach(e => {
 const estrenar = () => $$('h2:has(.clave),.numero').forEach(e => { e.classList.remove('visto'); primera.unobserve(e); primera.observe(e); });
 estrenar();
 
+/* El ticket se imprime una vez, al verse por primera vez. Después, solo si se pide */
+const impresora = $('.impresora');
+if (impresora) {
+  const imprimir = () => { impresora.classList.remove('cae', 'imprime'); void impresora.offsetWidth; impresora.classList.add('imprime'); };
+  const llega = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { llega.disconnect(); imprimir(); } }, { rootMargin: '0px 0px -35% 0px' });
+  llega.observe(impresora);
+  $('#imprimir').addEventListener('click', () => {
+    if (innerWidth <= 860) impresora.scrollIntoView({ block: 'start' });
+    impresora.classList.add('cae'); setTimeout(imprimir, hay() ? 700 : 0);
+  });
+}
+
 /* Ratón: el cursor dice qué va a pasar, los botones se acercan y las filas se mueven */
 const cur = $('#cursor'), dice = $('#cursor span'), cerca = new Set();
 const ver = new IntersectionObserver(es => es.forEach(e => cerca[e.isIntersecting ? 'add' : 'delete'](e.target)));

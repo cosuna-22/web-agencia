@@ -92,13 +92,21 @@ main:focus{outline:none}
 .portada .texto{grid-area:4/4;display:flex;justify-content:start;align-items:start;gap:20px var(--g);padding-block:clamp(30px,5svh,56px) clamp(40px,7.5svh,84px)}
 .portada .boton{flex:none}
 
-/* Tres pasos: una fila para cada uno, con las mismas columnas que el resto y las letras huecas de la portada */
-#que-hago{padding-bottom:0}
-.pasos{margin-top:var(--a2);--fondo:var(--blanco)}
-.paso{display:grid;grid-template-columns:var(--cinco);column-gap:var(--g);align-items:center;padding:clamp(34px,3.3vw,66px) var(--borde);border-top:1px solid #0b0b0b80}
-.paso h3{position:relative;justify-self:start;font-size:clamp(76px,min(7.7vw,(100vw - 2*var(--borde))*.093),152px);letter-spacing:-.055em;line-height:1;white-space:nowrap;margin:-.06em 0 .04em -.04em}
-.paso b{display:block;font-weight:800;font-size:var(--t5);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
-.paso p{font-size:var(--t3);line-height:1.45;margin-top:.6em;max-width:32em}
+/* El ticket: los tres pasos, lo que cuestan y lo que se paga hoy. Sale de la ranura una sola vez */
+.impresora{display:grid;justify-items:center;scroll-margin-top:96px}
+.impresora::before{content:"";z-index:1;width:min(100%,690px);height:24px;border-radius:99px;background:#3b3834;box-shadow:inset 0 -9px 0 -4px #000,inset 0 1px 0 #ffffff40}
+.papel{width:min(calc(100% - 40px),610px);overflow:hidden;margin-top:-12px}
+.ticket{background:var(--blanco);color:var(--negro);padding:clamp(34px,2.5vw,48px) clamp(22px,2.3vw,46px) clamp(36px,2.8vw,52px);font-size:var(--t2);line-height:1.4;--d:11px;
+  --corte:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--d)) var(--d) repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--d) + .5px) no-repeat;-webkit-mask:var(--corte);mask:var(--corte)}
+.cabeza-t{text-align:center;font-weight:600;padding-bottom:clamp(18px,1.4vw,26px)}.cabeza-t svg{height:clamp(46px,3.2vw,62px);width:auto;margin:0 auto 6px}
+.ticket li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:clamp(15px,1.1vw,21px) 0;border-top:2px dashed}
+.ticket h3,.ticket li>b,.hoy span{font-weight:800;font-size:var(--t4);line-height:1.1;letter-spacing:-.03em}
+.ticket li p{grid-column:1/-1}
+.hoy{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:clamp(20px,1.5vw,28px) 0 clamp(16px,1.2vw,22px);border-block:2px dashed}
+.hoy b{font-weight:800;font-size:clamp(78px,6.6vw,124px);line-height:.8;letter-spacing:-.055em;white-space:nowrap}
+.gracias{text-align:center;padding-top:clamp(16px,1.2vw,22px)}.gracias strong{display:block;font-size:var(--t3);letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.otra-vez{min-height:48px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Traductor: palabras a un lado y traducción al otro. Todas las traducciones ocupan el mismo hueco, así no salta al cambiar */
 .titulo{display:grid;grid-template-columns:var(--cinco);gap:var(--a1) var(--g);align-items:start}
@@ -119,18 +127,10 @@ main:focus{outline:none}
 .falta-o-no b{display:block;color:var(--blanco)}
 .claro.una{gap:0}.una>div{grid-area:1/1;visibility:hidden}.una>.sale{visibility:visible}.una dt{display:none}
 
-/* Precios */
-.pack{display:flex;flex-wrap:wrap;align-items:end;gap:14px clamp(18px,1.6vw,32px)}
-.cifra{font-weight:800;font-size:clamp(116px,15.5vw,292px);line-height:.8;letter-spacing:-.025em;margin-left:-.05em;white-space:nowrap}
-.cifra+p{font-size:var(--t4);font-weight:600;line-height:1.15;max-width:4.5em}
-.incluye{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g);margin-top:var(--a2)}
+/* Lo que entra en el pack */
+.incluye{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
 .incluye li{font-size:var(--t2);line-height:1.4;padding:clamp(18px,1.35vw,28px) 0 clamp(24px,1.9vw,38px);border-top:1px solid #0b0b0b80}
 .incluye b{display:block;font-size:var(--t3);line-height:1.25;letter-spacing:-.015em;margin-bottom:.3em}
-.otros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.3vw,28px);margin-top:var(--a2)}
-.otros p{font-size:var(--t2);line-height:1.45}
-.otros li{background:var(--beige);border-radius:4px;padding:clamp(28px,2.8vw,58px)}
-.otros li:first-child{background:var(--negro);color:var(--blanco)}
-.otros>li>strong{display:block;font-weight:800;font-size:var(--t6);line-height:1;letter-spacing:-.03em;margin:var(--a1) 0 clamp(14px,1.2vw,24px) -.04em;white-space:nowrap}
 .tras{margin-top:var(--a1)}
 
 .doble{display:grid;grid-template-columns:var(--cinco);gap:var(--a2) var(--g);align-items:start}
@@ -236,8 +236,7 @@ output{display:block;font-weight:600;min-height:1.5em}
   .portada .fija{grid-template-rows:minmax(0,1fr) auto auto auto auto}.que-es,.portada .texto{grid-column:2/-2}.que-es{padding-bottom:0}.portada .texto{grid-row:5;flex-direction:column;padding-top:18px}
   .titulo,.traductor,.doble,.quien,.firma,.incluye{grid-template-columns:minmax(0,1fr)}.titulo .intro{margin:0}.efectos .titulo h2:has(.clave)+.intro{margin-top:.5em}.destino,.reparto p+p{padding-left:clamp(22px,2.5vw,50px)}.reparto p+p{padding-left:24px}
   .tira{overflow-x:auto;margin-inline:-22px;padding:4px 22px;margin-block:-4px;scrollbar-width:none}.palabras{width:39em}  /* dos filas que se deslizan */
-  .otros,.reparto li{grid-template-columns:minmax(0,1fr)}.reparto li+li p{border:0}.reparto p{padding-block:24px 26px}.reparto span{margin-bottom:8px}
-  .cifra{font-size:33vw}.paso{grid-template-columns:minmax(0,1fr);row-gap:18px;padding-block:30px 36px}.paso h3{font-size:20.5vw}
+  .reparto li{grid-template-columns:minmax(0,1fr)}.reparto li+li p{border:0}.reparto p{padding-block:24px 26px}.reparto span{margin-bottom:8px}
   .hoja header{flex-direction:column-reverse}.numeros,.porque{grid-template-columns:minmax(0,1fr)}
   .numero,.porque,.uno .porque{grid-row:auto}.numero{padding-block:22px 26px}.numero+.porque+.numero{border-top:1px solid #0003}
   .uno .porque{display:none;padding-top:4px}.uno .porque.sale{display:grid}
@@ -262,14 +261,12 @@ output{display:block;font-weight:600;min-height:1.5em}
   .efectos .fila{animation:correr 36s linear calc(var(--k)*-7.9s) infinite}.efectos .fila:nth-child(even){animation-direction:reverse}
   .efectos .fila::before,.efectos .fila::after{animation:llenar 14s cubic-bezier(.6,0,.3,1) calc(1.8s + var(--d)*1.5s) infinite}.efectos .fila::before{animation-name:vaciar}
   .quieto .fila,.quieto .fila::before,.quieto .fila::after{animation-play-state:paused}
-  /* Los pasos se rellenan por orden, uno detrás de otro, y vuelven a empezar */
-  .efectos .paso h3{color:var(--fondo);-webkit-text-stroke:max(2px,.026em) var(--negro);paint-order:stroke fill}
-  .efectos .paso h3::after{content:attr(data-t)/"";position:absolute;inset:-.06em;padding:.06em;background:var(--fondo);color:var(--negro);-webkit-text-stroke:0;clip-path:inset(-9% 100% -9% -4%);animation:paso1 11s cubic-bezier(.6,0,.3,1) .6s infinite}
-  .efectos .paso:nth-child(2) h3::after{animation-name:paso2}.efectos .paso:nth-child(3) h3::after{animation-name:paso3}
-  .quieto .paso h3::after,.efectos .paso:hover h3::after{animation:none;clip-path:none}
-  @keyframes paso1{0%{clip-path:inset(-9% 100% -9% -4%)}9%,88%{clip-path:inset(-9% -4%)}97%,to{clip-path:inset(-9% -4% -9% 104%)}}
-  @keyframes paso2{0%,24%{clip-path:inset(-9% 100% -9% -4%)}33%,88%{clip-path:inset(-9% -4%)}97%,to{clip-path:inset(-9% -4% -9% 104%)}}
-  @keyframes paso3{0%,48%{clip-path:inset(-9% 100% -9% -4%)}57%,88%{clip-path:inset(-9% -4%)}97%,to{clip-path:inset(-9% -4% -9% 104%)}}
+  /* El papel sale a tirones, como en una impresora de verdad, y al pedir otro se cae */
+  .efectos .ticket{transform:translateY(-101%)}
+  .efectos .imprime .ticket{transform:none;animation:imprimir 2.1s steps(22) both}
+  .efectos .cae .papel{overflow:visible}.efectos .cae .ticket{animation:caer .7s cubic-bezier(.5,0,.9,.5) both}
+  @keyframes imprimir{from{transform:translateY(-100%)}}
+  @keyframes caer{from{transform:none}20%{transform:translateY(6px) rotate(-2deg)}to{transform:translateY(90vh) rotate(-9deg);opacity:0}}
   @keyframes correr{from{transform:none}to{transform:translateX(-20%)}}
   @keyframes llenar{0%{clip-path:inset(-9% 100% -9% 0)}22%,28%{clip-path:inset(-9% 0)}50%,to{clip-path:inset(-9% 0 -9% 100%)}}
   @keyframes vaciar{0%{clip-path:inset(-9% -1% -9% 0)}22%{clip-path:inset(-9% -1% -9% 100%)}22.01%,28%{clip-path:inset(-9% 100% -9% -1%)}50%,to{clip-path:inset(-9% 0 -9% -1%)}}

@@ -18,10 +18,10 @@
   "efectos": true,
   "interruptor": false,
   "apartados": [
-    ["que-hago", "Qué hago"],
-    ["jerga", "Sin jerga", "pie"],
     ["precios", "Precios"],
+    ["que-entra", "Qué entra"],
     ["informe", "El informe"],
+    ["jerga", "Sin jerga", "pie"],
     ["quien-soy", "Quién soy", "pie"],
     ["preguntas", "Preguntas"],
     ["consejos", ""],
